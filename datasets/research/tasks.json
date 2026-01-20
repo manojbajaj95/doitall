@@ -1,0 +1,103 @@
+{
+  "domain": "research",
+  "tasks": [
+    {
+      "id": "research_001",
+      "domain": "research",
+      "title": "Market research summary",
+      "description": "Synthesize information about the electric vehicle market and create a comprehensive research summary",
+      "difficulty": "medium",
+      "input_files": ["data/ev_market_data.txt"],
+      "requirements": [
+        "Executive summary (150-200 words)",
+        "Market size and growth projections",
+        "Key players and market share",
+        "Consumer trends and preferences",
+        "Challenges and opportunities",
+        "3-5 key takeaways"
+      ],
+      "expected_output": {
+        "type": "text_file",
+        "file_name": "ev_market_research.txt",
+        "criteria": [
+          "Information is well-organized and structured",
+          "Data points are accurately reported",
+          "Insights are clearly articulated",
+          "Executive summary captures essence",
+          "Takeaways are actionable"
+        ]
+      },
+      "scoring_rubric": {
+        "correctness": 30,
+        "completeness": 30,
+        "quality": 30,
+        "creativity": 10
+      }
+    },
+    {
+      "id": "research_002",
+      "domain": "research",
+      "title": "Comparative analysis",
+      "description": "Compare remote work tools and provide recommendations for a 50-person company",
+      "difficulty": "easy",
+      "input_files": ["data/collaboration_tools.txt"],
+      "requirements": [
+        "Compare 3 tools across key criteria",
+        "Pros and cons for each tool",
+        "Pricing comparison",
+        "Final recommendation with justification",
+        "Implementation considerations"
+      ],
+      "expected_output": {
+        "type": "text_file",
+        "file_name": "tools_comparison.txt",
+        "criteria": [
+          "Comparison is fair and balanced",
+          "All key criteria are evaluated",
+          "Recommendation is well-justified",
+          "Pricing is accurately represented",
+          "Report is easy to scan and digest"
+        ]
+      },
+      "scoring_rubric": {
+        "correctness": 35,
+        "completeness": 30,
+        "quality": 25,
+        "creativity": 10
+      }
+    },
+    {
+      "id": "research_003",
+      "domain": "research",
+      "title": "Trend analysis report",
+      "description": "Analyze emerging trends in sustainable packaging and forecast industry direction",
+      "difficulty": "hard",
+      "input_files": ["data/packaging_trends.txt"],
+      "requirements": [
+        "Identify 5-7 major trends",
+        "Analyze drivers behind each trend",
+        "Assess potential impact on industry",
+        "Forecast 3-5 year outlook",
+        "Identify investment opportunities",
+        "Cite specific examples and data"
+      ],
+      "expected_output": {
+        "type": "text_file",
+        "file_name": "packaging_trends_analysis.txt",
+        "criteria": [
+          "Trends are clearly defined",
+          "Analysis is thorough and insightful",
+          "Forecast is realistic and data-driven",
+          "Examples support arguments",
+          "Report demonstrates deep understanding"
+        ]
+      },
+      "scoring_rubric": {
+        "correctness": 25,
+        "completeness": 30,
+        "quality": 30,
+        "creativity": 15
+      }
+    }
+  ]
+}

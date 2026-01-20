@@ -1,0 +1,169 @@
+Startup Information - GreenCart (Seed Fundraising Pitch)
+
+COMPANY BASICS:
+- Name: GreenCart
+- Founded: June 2024 (18 months old)
+- Location: Austin, Texas
+- Stage: Seeking $2M seed round
+- Current funding: $500K pre-seed from angels
+- Team: 8 people (2 founders + 6 employees)
+
+THE PROBLEM:
+- 73% of consumers want to buy sustainable products
+- But grocery shopping for sustainable products is frustrating:
+  * Hard to identify truly sustainable products
+  * Greenwashing is rampant (42% of "eco" claims are misleading)
+  * Sustainable options scattered across multiple stores
+  * Premium prices without clear value justification
+  * Time-consuming to research every product
+- Result: 68% of consumers give up and buy conventional products despite intentions
+
+SOLUTION:
+GreenCart - The Amazon for sustainable groceries and household products
+
+Key Features:
+- Curated marketplace of verified sustainable products (2,500+ SKUs)
+- Rigorous sustainability verification (environmental impact scoring)
+- One-stop shop for all sustainable household needs
+- Carbon-neutral delivery
+- Price matching with conventional alternatives where possible
+- Educational content about sustainability impact
+- Subscription model for recurring items (saves 15%)
+
+What Makes Us Different:
+- Third-party verified sustainability (partnered with Green Seal, B Corp)
+- Impact transparency: Show carbon footprint, water usage, packaging for each product
+- Support small sustainable brands (not just big brands' green lines)
+- Community-driven reviews and recommendations
+- Mobile-first shopping experience
+
+MARKET OPPORTUNITY:
+- Total Addressable Market (TAM): $187B (US sustainable products market)
+- Serviceable Addressable Market (SAM): $42B (online sustainable grocery/household)
+- Serviceable Obtainable Market (SOM): $420M (5% of early adopter segment in 3 years)
+
+Market Trends:
+- Sustainable products growing 20% annually (5x faster than conventional)
+- 78% of millennials willing to pay premium for sustainable products
+- Online grocery grew to 15% of total grocery (post-pandemic shift is sticky)
+- Gen Z prioritizes sustainability in 85% of purchase decisions
+
+BUSINESS MODEL:
+Revenue Streams:
+1. Product sales (take rate: 25% average margin)
+2. Subscription memberships ($9.99/month - free shipping + 15% discount)
+3. Brand partnerships (featured placements, analytics)
+
+Unit Economics (Current):
+- Average order value: $67
+- Gross margin: 28%
+- CAC: $32
+- LTV: $385 (based on 18-month retention)
+- LTV:CAC ratio: 12:1
+
+Pricing Strategy:
+- Price match conventional alternatives where possible (60% of products)
+- Premium pricing (10-30% higher) for unique sustainable products
+- Subscription saves customers 15% (encourages retention)
+
+TRACTION:
+Growth Metrics:
+- Monthly revenue: $142,000 (Month 18)
+- Month-over-month growth: Average 28% for last 6 months
+- Total customers: 3,847
+- Active subscription members: 1,285 (33% attach rate)
+- Monthly orders: 2,100
+- Customer retention: 68% at 6 months (excellent for e-commerce)
+- NPS: 72 (world-class)
+
+Product Metrics:
+- 2,500 SKUs across 12 categories
+- 147 sustainable brands on platform
+- Average 4.7/5 star product ratings
+- 18% repeat purchase rate within 30 days
+
+Milestones Achieved:
+- Launched MVP (Month 3)
+- First $10K revenue month (Month 6)
+- First $100K revenue month (Month 15)
+- Partnership with Green Seal for verification (Month 12)
+- Featured in TechCrunch, Forbes (Month 14)
+- Profiled in Good Housekeeping "Best Sustainable Shopping Apps" (Month 16)
+- Break-even on contribution margin (Month 17)
+
+COMPETITION:
+Direct Competitors:
+- Thrive Market (subscription-based, broader product set, $300M+ raised)
+- Grove Collaborative (public company, $1.2B valuation, household products focus)
+
+Indirect Competitors:
+- Amazon (has sustainable section, but not curated, greenwashing issues)
+- Whole Foods / Instacart (limited selection, higher prices)
+- Traditional grocery delivery (Instacart, etc.)
+
+Our Advantages:
+- Deepest sustainability verification (competitors self-report)
+- Best mobile experience (4.8/5 app store rating)
+- Fastest growing (28% MoM vs competitors 5-8%)
+- Supporting small brands (not just CPG giants)
+- Younger, more engaged customer base
+
+TEAM:
+Co-Founder & CEO: Sarah Martinez
+- Former Product Manager at Amazon (5 years)
+- Led Prime Pantry expansion
+- MBA from Stanford
+- Passionate about sustainability (board member, Local Harvest Alliance)
+
+Co-Founder & CTO: David Chen
+- Former Senior Engineer at Instacart (4 years)
+- Built logistics optimization systems
+- CS degree from MIT
+- Early employee at two successful startups
+
+Key Team Members:
+- Head of Operations: 10 years e-commerce logistics experience (Walmart, Target)
+- Head of Sustainability: PhD in Environmental Science, former EPA
+- Lead Engineer: ex-Google, built marketplace platforms
+- Marketing Manager: Grew D2C brand from 0 to $10M
+
+Advisors:
+- CMO of Patagonia (brand and sustainability)
+- Former VP at Whole Foods (grocery operations)
+- Partner at Sequoia Capital (go-to-market strategy)
+
+THE ASK:
+Raising: $2M seed round
+Use of Funds:
+- Product & engineering (40%): Mobile app improvements, logistics optimization
+- Marketing & customer acquisition (35%): Scale proven channels, influencer partnerships
+- Operations & supply chain (15%): Warehouse expansion, inventory management
+- Team expansion (10%): Key hires (Head of Growth, Supply Chain Manager)
+
+Projected Outcomes (18 months post-funding):
+- Revenue: $4.5M annually (31x current run rate)
+- Customers: 25,000 (6.5x current)
+- Break-even: Month 24
+- Series A ready: Month 20-24
+
+VISION & FUTURE:
+12-Month Goals:
+- $450K MRR ($5.4M ARR)
+- 5,000 SKUs (expand into personal care, pet products)
+- 35,000 customers
+- Launch in 2 new cities (currently Austin-only delivery)
+
+3-Year Vision:
+- National delivery coverage
+- $50M annual revenue
+- Carbon-negative operations (not just neutral)
+- 10,000+ sustainable products
+- Impact dashboard for customers (track personal environmental impact)
+- B2B offering (sustainability procurement for offices)
+
+WHY NOW:
+- Sustainable products at inflection point (mainstream adoption)
+- Post-pandemic online grocery habits are sticky
+- Gen Z entering prime earning/spending years (sustainability-first generation)
+- Technology enables transparent supply chain tracking
+- Climate crisis creating urgency for sustainable consumption

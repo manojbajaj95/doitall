@@ -1,0 +1,87 @@
+# DoItAll Evaluation Framework Configuration
+
+# LLM Configuration
+llm:
+  provider: "anthropic"
+  model: "claude-sonnet-4-5"  # Model for both agent and judge
+  api_key_env: "ANTHROPIC_API_KEY"  # Environment variable name
+  temperature: 0.7  # Default temperature for agent
+  max_tokens: 4096  # Maximum tokens for agent responses
+
+# Agent Configuration
+agents:
+  enabled:
+    - langchain-prebuilt  # LangChain ReAct agent
+    - deepagents          # LangChain DeepAgents (advanced reasoning)
+    - anthropic-sdk       # Direct Anthropic SDK agent
+
+  # Agent-specific settings
+  langchain-prebuilt:
+    model: "claude-sonnet-4-5"
+    temperature: 0.7
+    max_iterations: 15  # Maximum ReAct iterations
+    verbose: true  # Enable verbose logging
+
+  deepagents:
+    model: "claude-sonnet-4-5"
+    temperature: 0.7
+    verbose: true  # Enable verbose logging
+
+  anthropic-sdk:
+    model: "claude-sonnet-4-5"
+    temperature: 0.7
+    max_iterations: 15  # Maximum agentic loop iterations
+    max_tokens: 4096    # Maximum tokens per API call
+    verbose: true  # Enable verbose logging
+
+# Evaluation Configuration
+eval:
+  output_dir: "outputs"  # Directory for agent outputs
+  results_dir: "results"  # Directory for evaluation results
+  save_intermediate: true  # Save intermediate steps
+  parallel_tasks: false  # Run tasks in parallel (future feature)
+
+# Judge Configuration
+judge:
+  model: "claude-sonnet-4-5"  # Model for evaluation
+  temperature: 0.3  # Lower temperature for consistent evaluation
+  max_tokens: 2048  # Maximum tokens for judge responses
+  retry_on_error: true  # Retry failed evaluations
+  max_retries: 3  # Maximum retry attempts
+
+# Dataset Configuration
+datasets:
+  root_dir: "datasets"
+  domains:
+    - marketing
+    - analytics
+    - research
+    - content_writing
+    - sales
+    - growth
+    - presentations
+
+# Metrics Configuration
+metrics:
+  track_tokens: true
+  track_time: true
+  track_tool_calls: true
+  track_cost: true
+
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/eval.log"  # Log file path (optional)
+
+# Output Configuration
+output:
+  save_agent_output: true  # Save agent's actual output
+  save_metrics: true  # Save detailed metrics
+  save_judge_feedback: true  # Save judge evaluation
+  generate_reports: true  # Generate markdown reports
+
+# Tool Configuration (for MCP tools)
+tools:
+  mcp_server_url: null  # Set if using remote MCP server
+  timeout: 30  # Tool call timeout in seconds

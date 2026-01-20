@@ -1,0 +1,190 @@
+{
+  "mcpServers": {
+    "doitall-tools": {
+      "command": "python",
+      "args": ["-m", "tools.mcp_server"],
+      "env": {},
+      "description": "Custom mock tools for DoItAll evaluation framework. User will implement these using fastMCP.",
+      "tools": [
+        {
+          "name": "search_web",
+          "description": "Mock web search tool. Returns predefined search results for queries.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "Search query string"
+              }
+            },
+            "required": ["query"]
+          }
+        },
+        {
+          "name": "send_email",
+          "description": "Mock email sending tool. Simulates sending an email and returns success message.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "to": {
+                "type": "string",
+                "description": "Recipient email address"
+              },
+              "subject": {
+                "type": "string",
+                "description": "Email subject line"
+              },
+              "body": {
+                "type": "string",
+                "description": "Email body content"
+              }
+            },
+            "required": ["to", "subject", "body"]
+          }
+        },
+        {
+          "name": "create_chart",
+          "description": "Mock chart creation tool. Simulates creating a data visualization chart.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "chart_type": {
+                "type": "string",
+                "description": "Type of chart: bar, line, pie, scatter, etc.",
+                "enum": ["bar", "line", "pie", "scatter", "area"]
+              },
+              "title": {
+                "type": "string",
+                "description": "Chart title"
+              },
+              "data": {
+                "type": "string",
+                "description": "Chart data in JSON format"
+              },
+              "output_path": {
+                "type": "string",
+                "description": "File path where chart image should be saved"
+              }
+            },
+            "required": ["chart_type", "data", "output_path"]
+          }
+        },
+        {
+          "name": "analyze_data",
+          "description": "Mock data analysis tool. Returns summary statistics and insights from data.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "data_source": {
+                "type": "string",
+                "description": "Path to data file (CSV, JSON, Excel, etc.)"
+              },
+              "analysis_type": {
+                "type": "string",
+                "description": "Type of analysis to perform",
+                "enum": ["summary", "correlation", "trend", "distribution", "outliers"]
+              }
+            },
+            "required": ["data_source", "analysis_type"]
+          }
+        },
+        {
+          "name": "create_presentation",
+          "description": "Mock presentation creation tool. Simulates creating a PowerPoint/slide deck.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "Presentation title"
+              },
+              "slides": {
+                "type": "string",
+                "description": "Slide definitions in JSON format (array of slide objects)"
+              },
+              "output_path": {
+                "type": "string",
+                "description": "Path where presentation file should be saved"
+              }
+            },
+            "required": ["title", "slides", "output_path"]
+          }
+        },
+        {
+          "name": "generate_image",
+          "description": "Mock image generation tool. Simulates generating an image from a text prompt.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "prompt": {
+                "type": "string",
+                "description": "Text description of image to generate"
+              },
+              "style": {
+                "type": "string",
+                "description": "Image style (photorealistic, illustration, abstract, etc.)"
+              },
+              "output_path": {
+                "type": "string",
+                "description": "Path where image should be saved"
+              }
+            },
+            "required": ["prompt", "output_path"]
+          }
+        },
+        {
+          "name": "translate_text",
+          "description": "Mock translation tool. Simulates translating text between languages.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string",
+                "description": "Text to translate"
+              },
+              "source_language": {
+                "type": "string",
+                "description": "Source language code (e.g., 'en', 'es', 'fr')"
+              },
+              "target_language": {
+                "type": "string",
+                "description": "Target language code (e.g., 'en', 'es', 'fr')"
+              }
+            },
+            "required": ["text", "target_language"]
+          }
+        },
+        {
+          "name": "schedule_meeting",
+          "description": "Mock meeting scheduling tool. Simulates scheduling a calendar meeting.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "Meeting title"
+              },
+              "attendees": {
+                "type": "string",
+                "description": "Comma-separated list of attendee email addresses"
+              },
+              "date": {
+                "type": "string",
+                "description": "Meeting date (YYYY-MM-DD)"
+              },
+              "time": {
+                "type": "string",
+                "description": "Meeting time (HH:MM)"
+              },
+              "duration_minutes": {
+                "type": "integer",
+                "description": "Meeting duration in minutes"
+              }
+            },
+            "required": ["title", "attendees", "date", "time", "duration_minutes"]
+          }
+        }
+      ]
+    }
+  }
+}

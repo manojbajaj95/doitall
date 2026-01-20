@@ -1,0 +1,46 @@
+Electric Vehicle Market Research Data - 2025
+
+Market Size:
+- Global EV market valued at $387 billion in 2025
+- Projected to reach $1.3 trillion by 2030
+- CAGR of 27.5% from 2025-2030
+- China leads with 45% market share, Europe 30%, North America 18%
+
+Key Players and Market Share:
+1. Tesla - 19% global market share
+2. BYD (China) - 16% global market share
+3. Volkswagen Group - 12% global market share
+4. GM - 7% global market share
+5. Hyundai-Kia - 6% global market share
+
+Consumer Trends:
+- 68% of new car buyers considering EV as next purchase (up from 52% in 2023)
+- Primary motivations: environmental concerns (45%), fuel cost savings (38%), technology features (17%)
+- Range anxiety decreasing: 62% comfortable with 250-300 mile range
+- Preference shifting to mid-range models ($35,000-$50,000)
+- Growing interest in electric SUVs and trucks
+
+Infrastructure:
+- Global charging stations: 3.2 million (up 42% from 2024)
+- Fast-charging network expansion: 580,000 DC fast chargers worldwide
+- Home charging still dominates: 78% of charging happens at home
+
+Challenges:
+- Battery raw material supply constraints (lithium, cobalt)
+- Higher upfront costs compared to ICE vehicles
+- Charging infrastructure gaps in rural areas
+- Grid capacity concerns in some regions
+- Longer wait times for popular models
+
+Opportunities:
+- Government incentives and subsidies expanding globally
+- Battery technology improvements (solid-state batteries emerging)
+- Vehicle-to-grid (V2G) technology development
+- Fleet electrification accelerating (delivery, ride-share)
+- Used EV market growing, improving accessibility
+
+Technology Developments:
+- Average range increasing: now 310 miles per charge
+- Charging times decreasing: 80% charge in 18 minutes with latest tech
+- Battery costs down 89% since 2010, now averaging $115/kWh
+- Autonomous driving features increasingly standard in EVs

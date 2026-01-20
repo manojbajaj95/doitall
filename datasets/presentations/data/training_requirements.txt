@@ -1,0 +1,146 @@
+Customer Training Workshop Requirements - TalentHub HR Platform
+
+WORKSHOP DETAILS:
+- Title: "TalentHub Essentials: Getting Started with Your HR Platform"
+- Duration: 2 hours
+- Format: Virtual (Zoom)
+- Audience: New customers who just completed onboarding
+- Typical attendance: 8-15 participants per session
+- Audience roles: HR managers, HR coordinators, office managers
+- Technical level: Beginner to intermediate (varying tech comfort)
+
+WORKSHOP OBJECTIVES:
+By the end of this workshop, participants should be able to:
+1. Navigate the TalentHub platform confidently
+2. Complete core HR tasks (add employees, manage time-off, run reports)
+3. Understand best practices for platform adoption
+4. Set up their team for success
+5. Know where to get help and additional resources
+
+CORE TOPICS TO COVER:
+
+1. Platform Overview & Navigation (15 minutes)
+   - Dashboard walkthrough
+   - Main modules overview
+   - Settings and customization
+   - Mobile app introduction
+
+2. Employee Management (25 minutes)
+   - Adding individual employees
+   - Bulk employee import
+   - Employee profiles and information management
+   - Organizational chart setup
+   - Permissions and access levels
+
+3. Onboarding New Hires (20 minutes)
+   - Creating onboarding workflows
+   - Document collection and e-signatures
+   - Task assignments and tracking
+   - New hire portal experience
+   - Automated reminders
+
+4. Time-Off & Absence Management (20 minutes)
+   - Setting up time-off policies
+   - Employee time-off requests
+   - Manager approval workflows
+   - Calendar views and team planning
+   - Accrual rules and balances
+
+5. Performance Management Basics (15 minutes)
+   - Setting up review cycles
+   - Creating review templates
+   - 360-degree feedback
+   - Goal setting and tracking
+   - Performance analytics
+
+6. Reporting & Analytics (15 minutes)
+   - Standard reports overview
+   - Custom report builder
+   - Exporting data
+   - Dashboard widgets
+   - Scheduled reports
+
+7. Q&A and Next Steps (10 minutes)
+   - Common questions
+   - Advanced features preview
+   - Additional training resources
+   - Support channels
+   - Community and user groups
+
+INTERACTIVE ELEMENTS:
+
+Hands-On Activities:
+- Activity 1: Add a test employee (live practice - 5 min)
+- Activity 2: Create a time-off policy (live practice - 5 min)
+- Activity 3: Run a headcount report (live practice - 3 min)
+
+Polls/Engagement:
+- Poll 1: Which feature are you most excited to use?
+- Poll 2: What's your biggest HR pain point today?
+- Check-in: Comfort level with platform (thumbs up/down)
+
+Demos:
+- Full onboarding flow demo (employee perspective)
+- Mobile app demo
+- Reporting dashboard demo
+
+PARTICIPANT NEEDS:
+
+Pre-Workshop:
+- Access to training environment / sandbox account
+- List of 5 test employees to practice with
+- Checklist of pre-work (review welcome email, log in once)
+
+During Workshop:
+- Screen sharing capability
+- Ability to try features in real-time
+- Downloadable quick reference guide
+- Access to chat for questions
+
+Post-Workshop:
+- Recording of session
+- Slide deck PDF
+- Quick reference cheat sheet
+- Links to help articles for each topic
+- Certification of completion
+
+COMMON QUESTIONS TO ADDRESS:
+- How do we migrate data from our old system?
+- Can we customize fields and workflows?
+- What integrations are available?
+- How do we handle multi-location companies?
+- What reports do most customers use?
+- How long does full implementation typically take?
+- What's included in our support plan?
+
+SUCCESS METRICS:
+- Participants can complete 3 core tasks independently
+- 80%+ satisfaction rating on post-workshop survey
+- Reduction in basic support tickets from trained customers
+- Increase in feature adoption within 30 days
+
+TRAINING MATERIALS NEEDED:
+- Slide deck (visual, not text-heavy)
+- Live platform access (training environment)
+- Quick reference guide (1-2 pages)
+- FAQ document
+- Video recordings for self-paced review
+- Practice exercises
+
+FACILITATION NOTES:
+- Keep it practical and hands-on (not just lecture)
+- Use real examples and scenarios
+- Pause frequently for questions
+- Encourage participants to share their use cases
+- Be prepared for varying technical skill levels
+- Record session for those who can't attend live
+- Have a backup plan for technical difficulties
+- Co-facilitator to monitor chat and questions
+
+FOLLOW-UP STRATEGY:
+- Send recording within 24 hours
+- Email summary with key resources
+- Schedule optional office hours (30 min Q&A sessions)
+- Invite to customer community Slack/forum
+- Offer advanced training workshops in 30 days
+- Check-in email at 2 weeks to see how implementation is going

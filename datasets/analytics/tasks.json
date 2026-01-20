@@ -1,0 +1,102 @@
+{
+  "domain": "analytics",
+  "tasks": [
+    {
+      "id": "analytics_001",
+      "domain": "analytics",
+      "title": "Sales data analysis",
+      "description": "Analyze quarterly sales data and create a summary report with key insights and visualizations",
+      "difficulty": "medium",
+      "input_files": ["data/sales_q4_2025.csv"],
+      "requirements": [
+        "Calculate total revenue, average order value, and growth rate",
+        "Identify top 5 products by revenue",
+        "Analyze sales trends by month",
+        "Create at least 2 charts (sales trend, top products)",
+        "Provide 3-5 actionable insights",
+        "Executive summary"
+      ],
+      "expected_output": {
+        "type": "text_file",
+        "file_name": "sales_analysis_report.txt",
+        "criteria": [
+          "All calculations are accurate",
+          "Charts are clearly described or referenced",
+          "Insights are data-driven and actionable",
+          "Executive summary is concise",
+          "Report is well-structured and easy to read"
+        ]
+      },
+      "scoring_rubric": {
+        "correctness": 35,
+        "completeness": 30,
+        "quality": 25,
+        "creativity": 10
+      }
+    },
+    {
+      "id": "analytics_002",
+      "domain": "analytics",
+      "title": "Customer segmentation",
+      "description": "Segment customers based on purchase behavior and create persona profiles",
+      "difficulty": "hard",
+      "input_files": ["data/customer_data.csv"],
+      "requirements": [
+        "Identify 3-4 distinct customer segments",
+        "Create detailed persona for each segment",
+        "Include demographic and behavioral characteristics",
+        "Recommend targeted strategies for each segment",
+        "Support segmentation with data analysis"
+      ],
+      "expected_output": {
+        "type": "text_file",
+        "file_name": "customer_segments.txt",
+        "criteria": [
+          "Segments are clearly differentiated",
+          "Personas are detailed and realistic",
+          "Recommendations are specific to each segment",
+          "Analysis is backed by data",
+          "Segments cover majority of customer base"
+        ]
+      },
+      "scoring_rubric": {
+        "correctness": 25,
+        "completeness": 30,
+        "quality": 30,
+        "creativity": 15
+      }
+    },
+    {
+      "id": "analytics_003",
+      "domain": "analytics",
+      "title": "Website traffic report",
+      "description": "Create a monthly website analytics report with traffic sources and user behavior insights",
+      "difficulty": "easy",
+      "input_files": ["data/website_analytics.csv"],
+      "requirements": [
+        "Summary of total visits, unique visitors, bounce rate",
+        "Traffic breakdown by source (organic, direct, social, referral)",
+        "Top 5 most visited pages",
+        "Average session duration and pages per session",
+        "Month-over-month comparison if data available"
+      ],
+      "expected_output": {
+        "type": "text_file",
+        "file_name": "website_traffic_report.txt",
+        "criteria": [
+          "All key metrics are included",
+          "Traffic sources are analyzed",
+          "Top pages are identified",
+          "Trends are highlighted",
+          "Report is clear and concise"
+        ]
+      },
+      "scoring_rubric": {
+        "correctness": 40,
+        "completeness": 30,
+        "quality": 20,
+        "creativity": 10
+      }
+    }
+  ]
+}

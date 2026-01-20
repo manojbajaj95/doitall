@@ -1,0 +1,118 @@
+Product Growth Context - TalentHub HR SaaS
+
+PRODUCT OVERVIEW:
+- Product: TalentHub (HR management SaaS)
+- Stage: Early growth (12 months post-launch)
+- Current MRR: $85,000
+- Paying customers: 142
+- Team size: 12 people (2 growth-focused)
+- Funding: Seed round ($2M), 14 months runway
+
+CURRENT METRICS:
+- Monthly website traffic: 15,000 visitors
+- Trial signups: 150/month
+- Trial-to-paid conversion: 15%
+- Churn: 6% monthly (high for SaaS)
+- NPS: 42 (needs improvement)
+- Average deal size: $600/month
+- Sales cycle: 21 days (trial-based, mostly self-serve)
+- CAC: $800
+- LTV: $4,200
+- LTV:CAC ratio: 5.25:1 (healthy)
+
+GROWTH GOALS (Next 90 Days):
+- Increase MRR to $150,000 (76% growth)
+- Reduce churn from 6% to 4%
+- Improve trial-to-paid from 15% to 22%
+- Increase monthly signups from 150 to 250
+- Improve NPS from 42 to 55
+
+TARGET AUDIENCE:
+- HR managers at companies with 100-500 employees
+- Industries: Tech, professional services, healthcare
+- Tech-savvy, researching solutions actively
+- Pain points: Manual processes, disconnected tools, poor employee experience
+
+CHANNELS & PERFORMANCE:
+1. Organic search: 45% of traffic, 3.5% conversion
+   - Strong for bottom-funnel keywords
+   - Weak for awareness-stage content
+
+2. Paid search: 30% of traffic, 2.8% conversion
+   - Google Ads: $12,000/month budget
+   - High CPC ($18 average)
+   - Good quality but expensive
+
+3. Content marketing: Growing
+   - Blog: 8 posts/month
+   - Engagement decent but conversion low
+
+4. LinkedIn: 10% of traffic, 4.2% conversion (highest!)
+   - Organic posts + small ad budget
+   - Best-performing channel for quality
+
+5. Email: Small list (1,200 subscribers)
+   - 22% open rate, 3.8% click rate
+   - Underutilized channel
+
+PRODUCT INSIGHTS:
+- Aha moment: When user adds first 5 employees and sends first email
+- Users who reach aha moment have 85% trial-to-paid conversion
+- Only 40% of trial users reach aha moment
+- Onboarding takes 45 minutes (too long)
+- Feature adoption: Core features 80%, advanced features only 12%
+
+STRENGTHS:
+- Product-market fit with 100-500 employee segment
+- Strong word-of-mouth (30% of signups from referrals)
+- Fast implementation compared to competitors
+- Good user experience for core workflows
+- Responsive customer support (4.7/5 rating)
+
+WEAKNESSES:
+- Limited brand awareness
+- High early churn (month 1-2)
+- Weak onboarding experience
+- Missing key integrations (Workday, ADP)
+- No mobile app (59% of users request it)
+- Pricing confusion (users don't understand tiers)
+
+OPPORTUNITIES:
+- Referral program (strong organic referrals but not incentivized)
+- Product-led growth (improve self-serve trial experience)
+- Partnerships with HR consultants
+- Expand content marketing for SEO
+- LinkedIn ads (underinvested in best-performing channel)
+- Email nurture sequences (barely exist)
+- In-app onboarding improvements
+- Community building
+
+THREATS:
+- Competitive market (BambooHR, Namely, etc.)
+- Rising CAC across all channels
+- Potential recession impacting HR budgets
+- Larger competitors adding features
+
+CONSTRAINTS:
+- Limited engineering resources (4 engineers, roadmap is full)
+- Small marketing budget ($15,000/month)
+- No dedicated product marketer
+- Founder still doing sales calls
+- No formal customer success program
+
+GROWTH FRAMEWORKS TO CONSIDER:
+- AARRR (Acquisition, Activation, Retention, Referral, Revenue)
+- North Star Metric: Active paying customers
+- Key drivers: Trial signups, activation rate, trial-to-paid conversion, churn reduction
+
+IMMEDIATE PRIORITIES (Per Leadership):
+1. Reduce churn - it's killing growth
+2. Improve trial-to-paid conversion
+3. Find scalable acquisition channels
+4. Build systems that don't require more headcount
+
+90-DAY CONSTRAINTS:
+- Can't hire more people
+- Can only pursue "growth hacks" not major product changes
+- Marketing budget can increase by max 25%
+- Need quick wins to show traction for Series A fundraising

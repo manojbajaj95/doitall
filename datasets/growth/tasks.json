@@ -1,0 +1,106 @@
+{
+  "domain": "growth",
+  "tasks": [
+    {
+      "id": "growth_001",
+      "domain": "growth",
+      "title": "A/B test proposal",
+      "description": "Design an A/B test proposal to improve landing page conversion rate",
+      "difficulty": "medium",
+      "input_files": ["data/landing_page_data.txt"],
+      "requirements": [
+        "Hypothesis statement",
+        "Test design (control vs variant)",
+        "Success metrics and KPIs",
+        "Sample size and duration calculation",
+        "Implementation requirements",
+        "Analysis plan",
+        "Expected impact and learnings"
+      ],
+      "expected_output": {
+        "type": "text_file",
+        "file_name": "ab_test_proposal.txt",
+        "criteria": [
+          "Hypothesis is clear and testable",
+          "Test design is well-defined",
+          "Metrics are appropriate",
+          "Statistical rigor is demonstrated",
+          "Proposal is actionable"
+        ]
+      },
+      "scoring_rubric": {
+        "correctness": 30,
+        "completeness": 30,
+        "quality": 25,
+        "creativity": 15
+      }
+    },
+    {
+      "id": "growth_002",
+      "domain": "growth",
+      "title": "User funnel analysis",
+      "description": "Analyze user conversion funnel and identify optimization opportunities",
+      "difficulty": "easy",
+      "input_files": ["data/funnel_metrics.txt"],
+      "requirements": [
+        "Calculate conversion rate at each funnel stage",
+        "Identify biggest drop-off points",
+        "Prioritize top 3 areas for improvement",
+        "Suggest specific optimization tactics for each",
+        "Estimate potential impact",
+        "Quick wins vs long-term initiatives"
+      ],
+      "expected_output": {
+        "type": "text_file",
+        "file_name": "funnel_analysis.txt",
+        "criteria": [
+          "Calculations are accurate",
+          "Drop-off points clearly identified",
+          "Recommendations are prioritized",
+          "Tactics are specific and actionable",
+          "Impact estimates are realistic"
+        ]
+      },
+      "scoring_rubric": {
+        "correctness": 35,
+        "completeness": 30,
+        "quality": 25,
+        "creativity": 10
+      }
+    },
+    {
+      "id": "growth_003",
+      "domain": "growth",
+      "title": "Growth strategy roadmap",
+      "description": "Create a 90-day growth roadmap for a SaaS product using growth frameworks",
+      "difficulty": "hard",
+      "input_files": ["data/product_growth_context.txt"],
+      "requirements": [
+        "Use growth framework (AARRR or similar)",
+        "Identify key growth levers",
+        "Prioritize initiatives using ICE or RICE scoring",
+        "Create week-by-week execution plan for 90 days",
+        "Define success metrics for each initiative",
+        "Resource requirements",
+        "Risk assessment and mitigation"
+      ],
+      "expected_output": {
+        "type": "text_file",
+        "file_name": "growth_roadmap_90day.txt",
+        "criteria": [
+          "Framework is applied correctly",
+          "Initiatives are well-prioritized",
+          "Roadmap is realistic and detailed",
+          "Metrics are clearly defined",
+          "Plan is actionable and time-bound"
+        ]
+      },
+      "scoring_rubric": {
+        "correctness": 25,
+        "completeness": 30,
+        "quality": 30,
+        "creativity": 15
+      }
+    }
+  ]
+}

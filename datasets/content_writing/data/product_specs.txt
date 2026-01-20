@@ -1,0 +1,51 @@
+E-Commerce Product Specifications
+
+PRODUCT 1: ErgoDesk Pro Standing Desk
+Category: Office Furniture
+Price: $599
+Specifications:
+- Electric height adjustment: 28" to 48"
+- Desktop size: 60" x 30"
+- Weight capacity: 350 lbs
+- Memory presets: 4 positions
+- Materials: Bamboo top, steel frame
+- Cable management tray included
+- Quiet motor (< 50 dB)
+- Anti-collision technology
+Target Customer: Home office workers, health-conscious professionals
+Key Benefits: Reduces back pain, improves posture, boosts energy
+
+PRODUCT 2: NoiseCanceler X1 Wireless Headphones
+Category: Electronics
+Price: $249
+Specifications:
+- Active noise cancellation (ANC)
+- 40-hour battery life
+- Bluetooth 5.2
+- Hi-Res audio certified
+- Comfortable memory foam ear cups
+- Foldable design with carrying case
+- Multi-device connectivity
+- Voice assistant compatible
+- Quick charge: 10 min = 5 hours playback
+Target Customer: Commuters, travelers, music enthusiasts, remote workers
+Key Benefits: Block distractions, premium audio quality, all-day comfort
+
+PRODUCT 3: PureBrew Cold Brew Coffee Maker
+Category: Kitchen Appliances
+Price: $79
+Specifications:
+- 64 oz capacity (8 servings)
+- BPA-free glass carafe
+- Stainless steel filter (reusable)
+- Airtight seal lid
+- Dishwasher safe
+- Brew time: 12-24 hours
+- No electricity needed
+- Sleek modern design
+- 2-year warranty
+Target Customer: Coffee enthusiasts, health-conscious consumers
+Key Benefits: Smooth, less acidic coffee, easy to use, eco-friendly
+
+Brand Voice: Modern, quality-focused, customer-centric
+SEO Note: Integrate product names and key features naturally

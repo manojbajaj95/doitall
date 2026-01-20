@@ -1,0 +1,35 @@
+[project]
+name = "doitall"
+version = "0.1.0"
+description = "Agent design evaluation framework for everyday tasks"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    # LLM and Agent Framework
+    "anthropic>=0.18.0",
+    "langchain>=0.1.0",
+    "langchain-anthropic>=0.1.0",
+
+    # MCP
+    "fastmcp>=0.1.0",
+
+    # Data processing
+    "pandas>=2.2.0",
+    "pyyaml>=6.0",
+
+    # Utilities
+    "pydantic>=2.6.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+# Optional: DeepAgents for advanced reasoning (not in PyPI, install from GitHub)
+# Install with: pip install git+https://github.com/langchain-ai/deepagents.git
+deepagents = []
+
+[tool.hatch.build.targets.wheel]
+packages = ["doitall", "agents", "evaluator", "tools", "scripts"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

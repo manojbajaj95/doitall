@@ -1,0 +1,84 @@
+.venv
+# --- Security & Secrets (CRITICAL) ---
+.env
+.env.*
+*.pem
+*.key
+*.cert
+id_rsa
+id_rsa.pub
+secrets/
+credentials/
+config/master.key
+
+# --- Dependencies & Virtual Environments ---
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+pnpm-lock.yaml
+
+# Python
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+poetry.lock
+
+# Go
+vendor/
+
+# Ruby
+vendor/bundle/
+
+# --- Build Outputs & Artifacts ---
+dist/
+build/
+out/
+target/
+bin/
+obj/
+*.so
+*.dll
+*.exe
+*.dylib
+
+# --- IDE & Editor Settings ---
+.vscode/
+.idea/
+.vs/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# --- Version Control ---
+.git/
+.svn/
+.hg/
+
+# --- Documentation & Logs ---
+logs/
+*.log
+coverage/
+htmlcov/
+site/
+
+# --- Large Assets (Save Context Window) ---
+*.svg
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.mp4
+*.mov
+*.zip
+*.tar.gz
+*.pdf
+assets/images/
+public/media/

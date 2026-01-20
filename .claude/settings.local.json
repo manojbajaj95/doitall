@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(email)",
+      "Bash(python:*)",
+      "Bash(python3:*)",
+      "Bash(uv run python:*)",
+      "Bash(cat:*)",
+      "Bash(git init:*)",
+      "Bash(ls:*)",
+      "Bash(git -C /home/mbajaj/src/doitall log --oneline --all)",
+      "Bash(git -C /home/mbajaj/src/doitall status)",
+      "WebSearch",
+      "Bash(test:*)",
+      "Bash(python3.13:*)",
+      "Bash(uv sync:*)",
+      "Bash(tree:*)",
+      "Bash(chmod:*)",
+      "Bash(if [ -z \"$ANTHROPIC_API_KEY\" ])",
+      "Bash(then echo \"ERROR: ANTHROPIC_API_KEY not set\")",
+      "Bash(exit 1)",
+      "Bash(else echo \"API key is set\")",
+      "Bash(fi)",
+      "Bash(PYTHONPATH=/home/mbajaj/src/doitall uv run python:*)",
+      "Bash(PYTHONPATH=. uv run python:*)",
+      "Bash(claude mcp add:*)",
+      "Bash(then echo \"ANTHROPIC_API_KEY is not set\")",
+      "Bash(else echo \"ANTHROPIC_API_KEY is set\")",
+      "Bash(grep:*)",
+      "Bash(done)"
+    ]
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "domain": "marketing",
+  "tasks": [
+    {
+      "id": "marketing_001",
+      "domain": "marketing",
+      "title": "Create social media campaign",
+      "description": "Create a 5-post social media campaign for a new eco-friendly water bottle launch targeting young professionals",
+      "difficulty": "medium",
+      "input_files": ["data/product_info.txt"],
+      "requirements": [
+        "Create exactly 5 unique posts",
+        "Include relevant hashtags for each post",
+        "Target audience: young professionals aged 25-35",
+        "Emphasize sustainability and convenience",
+        "Vary post formats (announcement, tips, testimonial, promo, call-to-action)"
+      ],
+      "expected_output": {
+        "type": "text_file",
+        "file_name": "social_campaign.txt",
+        "criteria": [
+          "Contains 5 distinct posts clearly numbered or separated",
+          "Each post has appropriate hashtags (3-5 per post)",
+          "Tone is professional yet approachable",
+          "Highlights product benefits",
+          "Includes call-to-action in at least 3 posts"
+        ]
+      },
+      "scoring_rubric": {
+        "correctness": 30,
+        "completeness": 25,
+        "quality": 30,
+        "creativity": 15
+      }
+    },
+    {
+      "id": "marketing_002",
+      "domain": "marketing",
+      "title": "Draft email newsletter",
+      "description": "Write a monthly newsletter for an online fitness app announcing new features and sharing user success stories",
+      "difficulty": "easy",
+      "input_files": ["data/newsletter_brief.txt"],
+      "requirements": [
+        "Subject line (attention-grabbing)",
+        "Opening paragraph",
+        "Feature highlights (at least 2 new features)",
+        "User success story (can be fabricated based on brief)",
+        "Call-to-action",
+        "Professional tone with enthusiasm"
+      ],
+      "expected_output": {
+        "type": "text_file",
+        "file_name": "newsletter.txt",
+        "criteria": [
+          "Includes all required sections",
+          "Subject line is under 60 characters",
+          "Features are described clearly and benefits-focused",
+          "Success story is engaging and motivating",
+          "Clear call-to-action at the end"
+        ]
+      },
+      "scoring_rubric": {
+        "correctness": 35,
+        "completeness": 30,
+        "quality": 25,
+        "creativity": 10
+      }
+    },
+    {
+      "id": "marketing_003",
+      "domain": "marketing",
+      "title": "Competitive analysis report",
+      "description": "Analyze 3 competitors in the meal kit delivery space and create a positioning strategy",
+      "difficulty": "hard",
+      "input_files": ["data/competitor_info.txt"],
+      "requirements": [
+        "Analyze strengths and weaknesses of each competitor",
+        "Identify market gaps and opportunities",
+        "Recommend positioning strategy",
+        "Suggest 3 unique value propositions",
+        "Include pricing strategy recommendations",
+        "Executive summary at the beginning"
+      ],
+      "expected_output": {
+        "type": "text_file",
+        "file_name": "competitive_analysis.txt",
+        "criteria": [
+          "Executive summary is concise (under 200 words)",
+          "Each competitor has detailed analysis",
+          "Gaps and opportunities are clearly identified",
+          "Positioning strategy is actionable",
+          "Value propositions are specific and differentiated"
+        ]
+      },
+      "scoring_rubric": {
+        "correctness": 25,
+        "completeness": 30,
+        "quality": 30,
+        "creativity": 15
+      }
+    }
+  ]
+}

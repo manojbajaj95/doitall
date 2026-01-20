@@ -1,0 +1,56 @@
+TalentHub - HR Management SaaS Platform
+
+Product Overview:
+TalentHub is an all-in-one HR management platform designed for mid-market companies (100-2000 employees). It streamlines recruiting, onboarding, performance management, and employee engagement.
+
+Key Features:
+- Applicant Tracking System (ATS) with AI-powered candidate matching
+- Automated onboarding workflows and document management
+- Performance review system with 360-degree feedback
+- Employee engagement surveys and pulse checks
+- Learning & Development module with course library
+- Time-off management and PTO tracking
+- Analytics dashboard with people insights
+- Integration with 50+ tools (Slack, Office 365, G Suite, payroll systems)
+
+Target Audience:
+- HR Managers and Directors at mid-market companies
+- Industries: Tech, professional services, healthcare, manufacturing
+- Companies experiencing growth pains with manual HR processes
+- Organizations with 100-2000 employees
+
+Pain Points Solved:
+- Manual, time-consuming HR processes
+- Disconnected tools and data silos
+- Poor candidate experience during hiring
+- Inconsistent performance management
+- Low employee engagement
+- Lack of HR analytics and insights
+- Compliance and documentation challenges
+
+Value Proposition:
+- 60% reduction in time spent on administrative HR tasks
+- 40% faster time-to-hire with AI candidate matching
+- 35% improvement in employee engagement scores
+- 100% compliant documentation and audit trails
+- Single source of truth for all people data
+
+Pricing:
+- Starting at $8 per employee per month
+- Annual contracts with volume discounts
+- Implementation support included
+- Dedicated customer success manager for 200+ employees
+
+Differentiators:
+- Purpose-built for mid-market (not scaled-down enterprise tool)
+- Exceptional ease of use (4.8/5 customer rating)
+- Fast implementation (average 6 weeks vs 4-6 months for competitors)
+- AI-powered insights and recommendations
+- Award-winning customer support
+
+Competitors: BambooHR, Workday, Namely, Zenefits
+
+Customer Success Stories:
+- TechCorp (500 employees): Reduced hiring time by 45%
+- HealthPlus (1200 employees): Increased engagement scores from 62% to 84%
+- ServicePro (300 employees): Saved 20 hours/week on HR admin tasks

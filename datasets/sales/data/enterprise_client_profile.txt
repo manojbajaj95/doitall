@@ -1,0 +1,78 @@
+Enterprise Client Profile - GlobalManufacture Inc.
+
+Company Information:
+- Name: GlobalManufacture Inc.
+- Industry: Manufacturing (automotive parts)
+- Size: 5,000 employees across 12 locations
+- Revenue: $850 million annually
+- Current situation: Using legacy HR system from 2010
+
+Key Stakeholders:
+1. Sarah Chen - SVP of Human Resources (primary decision maker)
+2. Michael Rodriguez - CHRO (final approver, budget holder)
+3. James Peterson - IT Director (technical evaluator)
+4. Lisa Wang - HR Operations Manager (end user, implementation lead)
+
+Current Challenges:
+- Legacy system is slow, outdated, and not mobile-friendly
+- Recruitment process takes 90 days on average (industry standard is 45)
+- High turnover in manufacturing roles (32% annually)
+- Manual onboarding process takes 3 weeks
+- No visibility into workforce analytics or trends
+- Poor employee engagement (latest survey: 58% engagement)
+- Compliance concerns with paper-based record keeping
+- Difficulty managing multi-location workforce
+- Limited integration with existing systems (SAP for payroll)
+
+Business Goals:
+- Reduce time-to-hire by 50%
+- Improve employee retention by 15% in first year
+- Digitize all HR processes
+- Improve compliance and reduce audit risk
+- Better workforce planning and analytics
+- Enhance employee experience to compete for talent
+
+Decision Process:
+- Evaluation committee of 6 people
+- 3-month decision timeline
+- Requires ROI analysis and business case
+- Technical security review required
+- Reference calls with similar manufacturers
+- Proof of concept with 500 users
+
+Budget:
+- Approved budget: $500,000 for first year (software + implementation)
+- Ongoing annual budget: $300,000
+
+Concerns/Objections:
+- Implementation timeline and disruption to operations
+- Change management with non-tech-savvy workforce
+- Integration with SAP payroll system
+- Data migration from legacy system
+- Training requirements across 12 locations
+- Security and compliance (especially in EU locations)
+- Vendor stability and long-term viability
+
+Competitors Being Evaluated:
+- Workday (concerned about cost and complexity)
+- SuccessFactors (SAP product, good integration but poor reviews)
+- Oracle HCM (legacy perception)
+
+Why TalentHub is a Good Fit:
+- Mid-market focused with enterprise capabilities
+- Manufacturing industry experience and customers
+- SAP integration available
+- Fast implementation (3-4 months)
+- White-glove onboarding support
+- Mobile-first design for frontline workers
+- Strong ROI case (typical payback in 18 months)
+- Scalable pricing model
+
+Success Metrics They Care About:
+- Time-to-hire reduction
+- Cost per hire
+- Employee engagement scores
+- Turnover rate (especially first 90 days)
+- HR team productivity
+- Manager satisfaction with HR tools
+- Compliance audit results

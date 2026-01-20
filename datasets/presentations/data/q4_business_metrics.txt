@@ -1,0 +1,117 @@
+Q4 2025 Business Review Metrics - TalentHub
+
+FINANCIAL PERFORMANCE:
+
+Revenue:
+- Q4 MRR (end of quarter): $142,000
+- Q4 Growth: 67% QoQ (vs Q3: $85,000)
+- Goal was $150,000 - achieved 95%
+- Annual recurring revenue (ARR): $1.7M
+- Revenue by customer segment:
+  * SMB (100-250 employees): $68,000 (48%)
+  * Mid-market (251-500): $52,000 (37%)
+  * Enterprise (500+): $22,000 (15%)
+
+Customer Metrics:
+- Total customers: 237 (up from 142 in Q3)
+- New customers acquired: 105
+- Churned customers: 10
+- Net customer retention: 95.7%
+- Average deal size: $599/month (up from $550 in Q3)
+- Expansion revenue: $12,000 (existing customers upgrading)
+
+Growth Metrics:
+- Website traffic: 52,000 visitors (up 38% from Q3)
+- Trial signups: 580 (up from 450 in Q3)
+- Trial-to-paid conversion: 18.1% (up from 15% - exceeded goal!)
+- Monthly churn: 4.2% (down from 6% - exceeded goal!)
+- CAC: $720 (down from $800)
+- LTV: $6,200 (up from $4,200)
+- LTV:CAC ratio: 8.6:1 (excellent, up from 5.25:1)
+
+STRATEGIC INITIATIVES PROGRESS:
+
+1. Product-Led Growth Improvements (Status: Completed)
+   - Redesigned onboarding flow - reduced time from 45 min to 22 min
+   - Added in-app guidance to "aha moment"
+   - Result: 62% of trial users now reach activation (up from 40%)
+
+2. Referral Program Launch (Status: Completed)
+   - Launched in October
+   - 47 referrals generated in Q4
+   - 22 converted to paying customers
+   - 15% of new customers now from referrals
+
+3. LinkedIn Ad Campaign (Status: Ongoing)
+   - Invested $18,000 in LinkedIn ads
+   - Generated 185 qualified leads
+   - 4.8% conversion rate (best performing channel)
+   - Will continue into Q1
+
+4. Content Marketing Scale-Up (Status: In Progress)
+   - Published 32 blog posts (up from 24 in Q3)
+   - Organic traffic up 45%
+   - 8 posts ranking on first page Google
+   - SEO improvements ongoing
+
+5. Mobile App Development (Status: Delayed)
+   - Originally planned for Q4 launch
+   - Delayed to Q1 2026 due to resource constraints
+   - Alpha testing begins January
+
+KEY WINS:
+
+1. Exceeded churn reduction goal (4.2% vs 4% target)
+2. Referral program exceeded expectations
+3. LTV:CAC ratio improved dramatically to 8.6:1
+4. Closed largest customer deal: $3,200/month enterprise client
+5. Hired VP of Sales (joined in November)
+6. Featured in HR Tech Review "Top 10 Tools for 2026"
+7. Customer NPS improved from 42 to 58
+
+CHALLENGES & OBSTACLES:
+
+1. Missed overall MRR goal by 5% ($142k vs $150k target)
+2. Enterprise segment growing slower than expected
+3. Mobile app delayed impacting some customer decisions
+4. Integration with ADP not completed (technical complexity)
+5. Sales cycle for 500+ employee companies still too long (45+ days)
+6. Engineering team at capacity - product roadmap slipping
+7. Customer support response time increased to 4 hours (was 2 hours)
+
+MARKET & COMPETITIVE LANDSCAPE:
+
+- Market growing: HR tech market projected $40B by 2027
+- BambooHR raised $200M Series D (competitor)
+- Two new competitors entered market in Q4
+- Differentiation: We're still fastest to implement, best user experience
+- Customer feedback: Our support and onboarding praised most
+
+TEAM & OPERATIONS:
+
+- Team size: 12 → 18 (added 6 people in Q4)
+- Key hires: VP Sales, 2 engineers, Customer Success Manager, Content Marketer, SDR
+- Employee satisfaction: 8.2/10 (internal survey)
+- Runway: 11 months remaining (burn rate increased with hires)
+
+Q1 2026 PRIORITIES:
+
+1. Hit $200,000 MRR (41% growth needed)
+2. Launch mobile app (beta in January, full launch February)
+3. Close 5 enterprise deals (500+ employees)
+4. Complete ADP integration
+5. Expand customer success program
+6. Begin Series A fundraising prep
+7. Maintain churn below 4%
+8. Launch partner program with HR consultants
+
+ASKS FOR LEADERSHIP:
+
+- Approval to hire 2 more engineers for product velocity
+- Increase marketing budget by 30% for Q1 push
+- Decision on international expansion (UK market opportunity)
+- Guidance on Series A timing and valuation expectations
+
+Presentation Audience: Board of Directors, CEO, CFO, COO
+Tone: Balanced - celebrate wins but be honest about challenges
+Focus: Data-driven, forward-looking, show strategic thinking

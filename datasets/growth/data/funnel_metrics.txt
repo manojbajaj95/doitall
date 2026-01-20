@@ -1,0 +1,82 @@
+User Conversion Funnel Metrics - SaaS Product (Last 30 Days)
+
+STAGE 1: Landing Page Visit
+Users: 15,420
+Conversion to next stage: 30% (4,626 users)
+Drop-off: 10,794 users (70%)
+Notes: High bounce rate, many visitors don't engage
+
+STAGE 2: Sign-Up Started
+Users: 4,626
+Conversion to next stage: 65% (3,007 users)
+Drop-off: 1,619 users (35%)
+Notes: Users who click "Sign Up" but don't complete form
+
+STAGE 3: Account Created
+Users: 3,007
+Conversion to next stage: 48% (1,443 users)
+Drop-off: 1,564 users (52%)
+Notes: Major drop-off here - account created but never log in or set up
+
+STAGE 4: First Login / Onboarding Started
+Users: 1,443
+Conversion to next stage: 72% (1,039 users)
+Drop-off: 404 users (28%)
+Notes: Users who log in once but don't complete onboarding
+
+STAGE 5: Onboarding Completed
+Users: 1,039
+Conversion to next stage: 55% (571 users)
+Drop-off: 468 users (45%)
+Notes: Complete onboarding but don't reach "aha moment" / core value
+
+STAGE 6: Activated User (Performed Core Action)
+Users: 571
+Conversion to next stage: 78% (445 users)
+Drop-off: 126 users (22%)
+Notes: Core action = created first employee profile or sent first invite
+Users who reach activation typically stay engaged
+
+STAGE 7: Converted to Paid
+Users: 445
+Overall conversion rate from visit to paid: 2.9%
+Trial-to-paid conversion: 445 out of 3,007 accounts = 14.8%
+
+Overall Funnel Summary:
+- Landing → Signup started: 30%
+- Signup started → Account created: 65%
+- Account created → First login: 48% ⚠️ BIGGEST DROP-OFF
+- First login → Onboarding complete: 72%
+- Onboarding complete → Activated: 55% ⚠️ SECOND BIGGEST DROP-OFF
+- Activated → Paid: 78%
+- Overall: 2.9% end-to-end conversion
+
+Industry Benchmarks (SaaS):
+- Landing to signup: 3-5% (we're at 30% signup start, but only 19.5% complete)
+- Trial to paid: 25-30% (we're at 14.8%)
+- Day 1 retention: 60-70% (we're at 48%)
+- Onboarding completion: 70-80% (we're at 72% - good!)
+
+Time Analysis:
+- Average time from signup to paid: 18 days (trial is 14 days)
+- 68% of conversions happen in first 7 days
+- Only 12% convert after day 10
+
+User Segments Performance:
+- Company size 100-500: Best conversion (22% trial-to-paid)
+- Company size 50-100: Medium (15% trial-to-paid)
+- Company size <50: Poor (8% trial-to-paid)
+
+Red Flags:
+- 52% of users create account but never come back
+- Only 37% reach activation (571 out of 1,543 logins)
+- Onboarding takes average 45 minutes, many abandon
+- Low email engagement during trial (18% open rate)
+
+Opportunities Identified:
+1. Improve post-signup activation (biggest drop-off)
+2. Simplify/shorten onboarding process
+3. Better nurture email campaign during trial
+4. Focus on company size 100-500 (best fit segment)
+5. Add in-app guidance to reach "aha moment" faster
+6. Implement exit surveys to understand why users drop

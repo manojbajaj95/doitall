@@ -1,0 +1,70 @@
+Discovery Call Framework - TalentHub Sales
+
+Call Objective:
+Understand prospect's current HR challenges, goals, and decision-making process to determine fit and next steps
+
+Call Structure (45-60 minutes):
+1. Opening & Rapport (5 min)
+2. Set Agenda (2 min)
+3. Discovery Questions (30-35 min)
+4. Summary & Next Steps (10 min)
+
+Question Categories to Cover:
+
+CATEGORY 1: Current Situation
+- Understand their current HR tech stack
+- How they handle key HR processes today
+- Team size and structure
+- What's working and what's not
+
+CATEGORY 2: Challenges & Pain Points
+- Specific problems they're trying to solve
+- Impact on business and employees
+- Previous attempts to solve
+- Urgency and priority
+
+CATEGORY 3: Goals & Desired Outcomes
+- What success looks like
+- Timeline expectations
+- Metrics they'll use to measure success
+- Strategic vs tactical priorities
+
+CATEGORY 4: Decision Process
+- Who's involved in the decision
+- Evaluation criteria
+- Timeline and budget
+- Other solutions being considered
+- Previous buying experiences
+
+What to Listen For:
+- Pain points that align with TalentHub strengths
+- Budget signals and authority
+- Timeline and urgency
+- Red flags (unrealistic expectations, poor fit)
+- Champion potential
+- Objections and concerns
+
+Common Follow-Up Patterns:
+- If they mention manual processes → ask about time spent and error rates
+- If they mention turnover → ask about cost of replacement and impact
+- If they mention compliance → ask about audit history and risk areas
+- If they mention multiple tools → ask about integration challenges
+- If they mention employee experience → ask about feedback/survey data
+
+Tips:
+- Ask open-ended questions
+- Listen more than talk (70/30 rule)
+- Take detailed notes
+- Confirm understanding by paraphrasing
+- Don't pitch during discovery (save for demo)
+- Be genuinely curious
+- Ask for permission to ask questions
+- Dig deeper with "Tell me more..." and "Help me understand..."
+
+Red Flags to Watch For:
+- No clear budget or authority
+- Unrealistic timeline expectations
+- Poor fit with company size or industry
+- Just "gathering information" with no intent
+- Cannot articulate pain points clearly
+- Not willing to share information

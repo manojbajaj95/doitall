@@ -1,0 +1,106 @@
+{
+  "domain": "content_writing",
+  "tasks": [
+    {
+      "id": "content_001",
+      "domain": "content_writing",
+      "title": "Blog post creation",
+      "description": "Write an engaging 800-word blog post about productivity tips for remote workers",
+      "difficulty": "easy",
+      "input_files": ["data/blog_outline.txt"],
+      "requirements": [
+        "Catchy title and meta description",
+        "Introduction that hooks the reader",
+        "5-7 actionable productivity tips",
+        "Each tip with explanation and example",
+        "Conclusion with call-to-action",
+        "Conversational yet professional tone",
+        "Approximately 800 words"
+      ],
+      "expected_output": {
+        "type": "text_file",
+        "file_name": "productivity_blog_post.txt",
+        "criteria": [
+          "Word count between 750-850 words",
+          "Title is attention-grabbing",
+          "Tips are practical and actionable",
+          "Examples enhance understanding",
+          "Writing is engaging and readable"
+        ]
+      },
+      "scoring_rubric": {
+        "correctness": 30,
+        "completeness": 25,
+        "quality": 30,
+        "creativity": 15
+      }
+    },
+    {
+      "id": "content_002",
+      "domain": "content_writing",
+      "title": "Product description",
+      "description": "Write compelling product descriptions for an e-commerce website",
+      "difficulty": "medium",
+      "input_files": ["data/product_specs.txt"],
+      "requirements": [
+        "Create descriptions for 3 different products",
+        "Each description: 100-150 words",
+        "Highlight key features and benefits",
+        "Include emotional appeal",
+        "SEO-friendly with natural keyword integration",
+        "Compelling call-to-action for each"
+      ],
+      "expected_output": {
+        "type": "text_file",
+        "file_name": "product_descriptions.txt",
+        "criteria": [
+          "All 3 products have complete descriptions",
+          "Features translated into benefits",
+          "Descriptions are persuasive",
+          "Length requirements met",
+          "Tone is consistent and on-brand"
+        ]
+      },
+      "scoring_rubric": {
+        "correctness": 30,
+        "completeness": 30,
+        "quality": 25,
+        "creativity": 15
+      }
+    },
+    {
+      "id": "content_003",
+      "domain": "content_writing",
+      "title": "White paper executive summary",
+      "description": "Write an executive summary for a technical white paper on cloud security",
+      "difficulty": "hard",
+      "input_files": ["data/whitepaper_content.txt"],
+      "requirements": [
+        "Distill complex technical content into accessible summary",
+        "Highlight key findings and recommendations",
+        "Target audience: C-level executives",
+        "Professional and authoritative tone",
+        "300-400 words",
+        "Include the business case",
+        "Make technical concepts understandable"
+      ],
+      "expected_output": {
+        "type": "text_file",
+        "file_name": "whitepaper_executive_summary.txt",
+        "criteria": [
+          "Summary is clear and concise",
+          "Technical concepts simplified appropriately",
+          "Key points are prioritized",
+          "Business value is evident",
+          "Appropriate for executive audience"
+        ]
+      },
+      "scoring_rubric": {
+        "correctness": 30,
+        "completeness": 25,
+        "quality": 30,
+        "creativity": 15
+      }
+    }
+  ]
+}

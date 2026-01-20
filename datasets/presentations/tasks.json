@@ -1,0 +1,107 @@
+{
+  "domain": "presentations",
+  "tasks": [
+    {
+      "id": "presentations_001",
+      "domain": "presentations",
+      "title": "Quarterly business review deck",
+      "description": "Create a detailed outline for a quarterly business review presentation for executive stakeholders",
+      "difficulty": "medium",
+      "input_files": ["data/q4_business_metrics.txt"],
+      "requirements": [
+        "12-15 slide outline",
+        "Executive summary slide",
+        "Key metrics and performance vs goals",
+        "Wins and challenges",
+        "Strategic initiatives progress",
+        "Financial overview",
+        "Next quarter priorities",
+        "Specific content guidance for each slide"
+      ],
+      "expected_output": {
+        "type": "text_file",
+        "file_name": "qbr_presentation_outline.txt",
+        "criteria": [
+          "Slide count is 12-15",
+          "Tells a cohesive story",
+          "Metrics are highlighted appropriately",
+          "Balances achievements and challenges",
+          "Content is specific and actionable"
+        ]
+      },
+      "scoring_rubric": {
+        "correctness": 30,
+        "completeness": 30,
+        "quality": 25,
+        "creativity": 15
+      }
+    },
+    {
+      "id": "presentations_002",
+      "domain": "presentations",
+      "title": "Investor pitch deck content",
+      "description": "Create slide-by-slide content for a seed fundraising pitch deck",
+      "difficulty": "hard",
+      "input_files": ["data/startup_info.txt"],
+      "requirements": [
+        "10-12 slides following investor deck best practices",
+        "Compelling narrative arc",
+        "Problem, solution, market size, business model, traction, team, ask",
+        "Specific talking points for each slide",
+        "Data points and visuals to include",
+        "Anticipate investor questions"
+      ],
+      "expected_output": {
+        "type": "text_file",
+        "file_name": "investor_pitch_content.txt",
+        "criteria": [
+          "Follows standard pitch deck structure",
+          "Problem and solution are compelling",
+          "Market opportunity is well-articulated",
+          "Traction is emphasized",
+          "Ask is clear and justified"
+        ]
+      },
+      "scoring_rubric": {
+        "correctness": 25,
+        "completeness": 30,
+        "quality": 30,
+        "creativity": 15
+      }
+    },
+    {
+      "id": "presentations_003",
+      "domain": "presentations",
+      "title": "Training workshop outline",
+      "description": "Create a detailed outline for a 2-hour customer training workshop presentation",
+      "difficulty": "easy",
+      "input_files": ["data/training_requirements.txt"],
+      "requirements": [
+        "Workshop agenda with time allocations",
+        "Learning objectives",
+        "Slide outline for key concepts (8-10 slides)",
+        "Interactive activities and demos",
+        "Q&A and wrap-up",
+        "Materials needed",
+        "Follow-up resources"
+      ],
+      "expected_output": {
+        "type": "text_file",
+        "file_name": "training_workshop_outline.txt",
+        "criteria": [
+          "Time allocations are realistic",
+          "Learning objectives are clear",
+          "Balance of presentation and interaction",
+          "Content flows logically",
+          "Practical and actionable"
+        ]
+      },
+      "scoring_rubric": {
+        "correctness": 35,
+        "completeness": 30,
+        "quality": 25,
+        "creativity": 10
+      }
+    }
+  ]
+}
