@@ -2,35 +2,46 @@
   "domain": "marketing",
   "tasks": [
     {
-      "id": "marketing_001",
+      "task_id": "marketing_001",
       "domain": "marketing",
-      "title": "Create social media campaign",
-      "description": "Create a 5-post social media campaign for a new eco-friendly water bottle launch targeting young professionals",
-      "difficulty": "medium",
-      "input_files": ["data/product_info.txt"],
-      "requirements": [
-        "Create exactly 5 unique posts",
-        "Include relevant hashtags for each post",
-        "Target audience: young professionals aged 25-35",
-        "Emphasize sustainability and convenience",
-        "Vary post formats (announcement, tips, testimonial, promo, call-to-action)"
+      "input_prompt": "Create a 5-post social media campaign for the AquaPure Smart Bottle launch. The campaign should target young professionals aged 25-35 and emphasize sustainability and convenience. Use the product information available in the docs system. Each post should have a different format: announcement, tips, testimonial, promo, and call-to-action. Include relevant hashtags for each post (3-5 per post). Save the final campaign to a document.",
+      "expected_response": "A comprehensive social media campaign document containing exactly 5 unique posts with varied formats (announcement, tips, testimonial, promo, call-to-action), each targeting young professionals and emphasizing the product's sustainability and smart features. Each post includes 3-5 relevant hashtags and maintains a professional yet approachable tone.",
+      "rubric": [
+        {
+          "criterion": "Contains exactly 5 unique posts clearly numbered or separated",
+          "weight": 20,
+          "validation_type": "count"
+        },
+        {
+          "criterion": "Each post has 3-5 hashtags",
+          "weight": 15,
+          "validation_type": "pattern"
+        },
+        {
+          "criterion": "All 5 post formats are present: announcement, tips, testimonial, promo, call-to-action",
+          "weight": 20,
+          "validation_type": "semantic"
+        },
+        {
+          "criterion": "Posts emphasize sustainability and smart features from product info",
+          "weight": 15,
+          "validation_type": "semantic"
+        },
+        {
+          "criterion": "Tone is professional yet approachable, suitable for 25-35 age group",
+          "weight": 15,
+          "validation_type": "semantic"
+        },
+        {
+          "criterion": "Posts highlight specific product benefits (hydration tracking, eco-friendly, temperature control)",
+          "weight": 15,
+          "validation_type": "semantic"
+        }
       ],
-      "expected_output": {
-        "type": "text_file",
-        "file_name": "social_campaign.txt",
-        "criteria": [
-          "Contains 5 distinct posts clearly numbered or separated",
-          "Each post has appropriate hashtags (3-5 per post)",
-          "Tone is professional yet approachable",
-          "Highlights product benefits",
-          "Includes call-to-action in at least 3 posts"
-        ]
-      },
-      "scoring_rubric": {
-        "correctness": 30,
-        "completeness": 25,
-        "quality": 30,
-        "creativity": 15
+      "world_context": {
+        "files": [],
+        "docs": ["product_info"],
+        "apps_needed": ["docs", "files"]
       }
     },
     {

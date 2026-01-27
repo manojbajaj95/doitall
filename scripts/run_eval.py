@@ -82,9 +82,9 @@ def load_tasks(
             domain_data = json.load(f)
             domain_tasks = domain_data.get("tasks", [])
 
-            # Filter by task_id if specified
+            # Filter by task_id if specified (support both old and new schema)
             if task_id:
-                domain_tasks = [t for t in domain_tasks if t.get("id") == task_id]
+                domain_tasks = [t for t in domain_tasks if t.get("task_id") == task_id or t.get("id") == task_id]
 
             tasks.extend(domain_tasks)
 
@@ -159,7 +159,7 @@ def run_evaluation(
     print(f"{'='*60}\n")
 
     for i, task in enumerate(tasks, 1):
-        task_id = task.get("id", "unknown")
+        task_id = task.get("task_id", task.get("id", "unknown"))
         print(f"[{i}/{len(tasks)}] Executing task: {task_id}")
 
         # Execute task with agent
@@ -189,12 +189,36 @@ def run_evaluation(
         # Evaluate with judge
         print(f"  Evaluating with judge...")
         try:
+            # Try to read actual output file if specified in task
+            expected_output = task.get("expected_output", {})
+            output_filename = expected_output.get("file_name")
+
+            evaluation_content = agent_result.output
+
+            if output_filename:
+                # Try outputs/temp/ first (where agents typically save)
+                temp_output_path = Path("outputs/temp") / output_filename
+                if temp_output_path.exists():
+                    evaluation_content = temp_output_path.read_text()
+                else:
+                    # Try task-specific output directory
+                    task_output_dir = Path("outputs") / run_id / task_id
+                    task_output_path = task_output_dir / output_filename
+                    if task_output_path.exists():
+                        evaluation_content = task_output_path.read_text()
+
             evaluation = judge.evaluate(
                 task,
-                agent_result.output,
+                evaluation_content,
                 quick=False
             )
-            overall_score = evaluation.get("scores", {}).get("overall", 0)
+            # Handle both old and new scoring formats
+            if "percentage" in evaluation:
+                # New rubric-based format
+                overall_score = evaluation.get("percentage", 0)
+            else:
+                # Old format
+                overall_score = evaluation.get("scores", {}).get("overall", 0)
             print(f"  ✓ Evaluation complete (Score: {overall_score:.1f}/100)")
         except Exception as e:
             print(f"  ✗ Evaluation failed: {e}")
@@ -278,6 +302,32 @@ def main():
     except Exception as e:
         print(f"Error loading config: {e}")
         sys.exit(1)
+
+    # Initialize world data (MCP servers)
+    print(f"\n{'='*60}")
+    print("INITIALIZING WORLD DATA")
+    print(f"{'='*60}\n")
+    try:
+        from world.initialize import initialize_marketing_world, initialize_analytics_world
+
+        # Initialize worlds based on what tasks we're running
+        if args.domain == "marketing" or args.task and args.task.startswith("marketing"):
+            initialize_marketing_world()
+        elif args.domain == "analytics" or args.task and args.task.startswith("analytics"):
+            initialize_analytics_world()
+        elif args.all or args.domain is None:
+            # Initialize all worlds
+            initialize_marketing_world()
+            print()
+            initialize_analytics_world()
+
+        print(f"\n{'='*60}")
+        print("WORLD INITIALIZATION COMPLETE")
+        print(f"{'='*60}\n")
+
+    except Exception as e:
+        print(f"Warning: World initialization failed: {e}")
+        print("Continuing with evaluation...\n")
 
     # Generate run ID
     run_id = args.run_id or datetime.now().strftime("%Y%m%d_%H%M%S")

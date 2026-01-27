@@ -90,68 +90,53 @@ class LangChainReActAgent(BaseAgent):
         self.agent_executor = self._create_agent()
 
     def _load_tools(self) -> List[Tool]:
-        """Load tools from MCP configuration.
+        """Load tools from MCP servers.
 
         Returns:
             List of LangChain Tool objects
         """
         tools = []
 
-        # Add built-in file operations
-        def read_file(file_path: str) -> str:
-            """Read content from a file."""
-            try:
-                path = Path(file_path)
-                if path.exists():
-                    return path.read_text()
-                return f"File not found: {file_path}"
-            except Exception as e:
-                return f"Error reading file: {str(e)}"
+        try:
+            from world.mcp_servers import (
+                files_server, docs_server, sheets_server,
+                email_server, calendar_server, chat_server, pdfs_server
+            )
 
-        def write_file(input_str: str) -> str:
-            """Write content to a file. Format: 'filepath: content'."""
-            try:
-                if ':' not in input_str:
-                    return "Error: Format should be 'filepath: content'"
-                filepath, content = input_str.split(':', 1)
-                filepath = filepath.strip()
-                content = content.strip()
-                path = Path(filepath)
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(content)
-                return f"Successfully wrote to {filepath}"
-            except Exception as e:
-                return f"Error writing file: {str(e)}"
+            # Map of all MCP servers
+            mcp_servers = {
+                "files": files_server,
+                "docs": docs_server,
+                "sheets": sheets_server,
+                "email": email_server,
+                "calendar": calendar_server,
+                "chat": chat_server,
+                "pdfs": pdfs_server
+            }
 
-        tools.append(Tool(
-            name="read_file",
-            func=read_file,
-            description="Read content from a file. Input should be the absolute file path."
-        ))
+            # Extract tools from each MCP server
+            for server_name, server_module in mcp_servers.items():
+                if hasattr(server_module, "mcp"):
+                    mcp_instance = server_module.mcp
+                    # Get tools from FastMCP instance
+                    mcp_tools = mcp_instance.get_tools()
 
-        tools.append(Tool(
-            name="write_file",
-            func=write_file,
-            description="Write content to a file. Input should be in format 'filepath: content'."
-        ))
+                    for tool_info in mcp_tools:
+                        # Create a wrapper that calls the actual MCP function
+                        def make_tool_wrapper(server_mod, t_name):
+                            def wrapper(**kwargs):
+                                tool = server_mod.mcp.get_tool(t_name)
+                                return tool.fn(**kwargs)
+                            return wrapper
 
-        # Load MCP custom tools
-        tool_schemas = get_tool_schemas()
-        for tool_schema in tool_schemas:
-            tool_name = tool_schema["name"]
-            tool_desc = tool_schema["description"]
+                        tools.append(Tool(
+                            name=tool_info.name,
+                            func=make_tool_wrapper(server_module, tool_info.name),
+                            description=tool_info.description or f"{tool_info.name} function"
+                        ))
 
-            # Create tool function that wraps mock implementation
-            def make_tool_func(name):
-                def tool_func(**kwargs):
-                    return execute_mock_tool(name, **kwargs)
-                return tool_func
-
-            tools.append(Tool(
-                name=tool_name,
-                func=make_tool_func(tool_name),
-                description=tool_desc
-            ))
+        except Exception as e:
+            print(f"Warning: Could not load MCP tools: {e}")
 
         return tools
 
@@ -217,10 +202,7 @@ Thought: {agent_scratchpad}"""
         Returns:
             AgentResult with output and metrics
         """
-        task_id = task.get("id", "unknown")
-        description = task.get("description", "")
-        requirements = task.get("requirements", [])
-        expected_output = task.get("expected_output", {})
+        task_id = task.get("task_id", task.get("id", "unknown"))
 
         # Build task prompt
         task_prompt = self._build_task_prompt(task)
@@ -274,36 +256,42 @@ Thought: {agent_scratchpad}"""
         Returns:
             Formatted prompt string
         """
-        description = task.get("description", "")
-        requirements = task.get("requirements", [])
-        input_files = task.get("input_files", [])
-        expected_output = task.get("expected_output", {})
+        # Handle new task schema
+        input_prompt = task.get("input_prompt", task.get("description", ""))
+        world_context = task.get("world_context", {})
 
         prompt_parts = [
-            f"Task: {description}",
-            "",
-            "Requirements:"
+            "Task:",
+            input_prompt,
+            ""
         ]
 
-        for i, req in enumerate(requirements, 1):
-            prompt_parts.append(f"{i}. {req}")
+        # Add world context information
+        if world_context:
+            apps_needed = world_context.get("apps_needed", [])
+            if apps_needed:
+                prompt_parts.append("Available Applications:")
+                for app in apps_needed:
+                    prompt_parts.append(f"- {app.title()} (use {app}_* tools)")
+                prompt_parts.append("")
 
-        if input_files:
-            prompt_parts.append("")
-            prompt_parts.append("Input Files:")
-            for file_path in input_files:
-                # Construct full path from dataset
-                full_path = Path("datasets") / task.get("domain", "") / file_path
-                prompt_parts.append(f"- {full_path}")
+            # List specific docs if mentioned
+            docs = world_context.get("docs", [])
+            if docs:
+                prompt_parts.append("Relevant Documents:")
+                for doc in docs:
+                    prompt_parts.append(f"- {doc} (use get_document or search_documents)")
+                prompt_parts.append("")
 
-        if expected_output:
-            prompt_parts.append("")
-            prompt_parts.append(f"Expected Output Type: {expected_output.get('type', 'text_file')}")
-            if "file_name" in expected_output:
-                prompt_parts.append(f"Output File Name: {expected_output['file_name']}")
+            # List specific files if mentioned
+            files = world_context.get("files", [])
+            if files:
+                prompt_parts.append("Relevant Files:")
+                for file in files:
+                    prompt_parts.append(f"- {file} (use read_file or search_files)")
+                prompt_parts.append("")
 
-        prompt_parts.append("")
-        prompt_parts.append("Please complete this task and provide the output.")
+        prompt_parts.append("Please complete this task using the available tools.")
 
         return "\n".join(prompt_parts)
 

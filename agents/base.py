@@ -50,13 +50,12 @@ class BaseAgent:
 
         Args:
             task: Task definition from dataset containing:
-                - id: Task identifier
+                - task_id: Task identifier
                 - domain: Task domain (e.g., marketing, analytics)
-                - title: Task title
-                - description: Task description
-                - input_files: List of input file paths
-                - requirements: List of task requirements
-                - expected_output: Expected output specification
+                - input_prompt: Task description/prompt for the agent
+                - expected_response: Expected output description
+                - rubric: List of evaluation criteria with weights
+                - world_context: Dict with files, docs, apps_needed
 
         Returns:
             AgentResult containing:

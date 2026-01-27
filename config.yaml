@@ -85,3 +85,22 @@ output:
 tools:
   mcp_server_url: null  # Set if using remote MCP server
   timeout: 30  # Tool call timeout in seconds
+
+# World Configuration (MCP Servers)
+world:
+  enabled: true  # Enable world MCP servers
+  mcp_servers:
+    enabled:
+      - files
+      - docs
+      - sheets
+      - email
+      - calendar
+      - chat
+      - pdfs
+  data_generation:
+    seed: 42  # Random seed for reproducible fake data
+    consistency: true  # Keep data consistent across runs
+  initialization:
+    auto_init: true  # Automatically initialize world data before eval
+    clear_on_start: false  # Clear world data at start of each run

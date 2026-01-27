@@ -9,7 +9,7 @@ from typing import Dict, Any, List, Optional
 from pathlib import Path
 
 from langchain_anthropic import ChatAnthropic
-from langchain.tools import Tool
+from langchain_core.tools import StructuredTool
 
 from agents.base import BaseAgent, AgentResult
 from tools.loader import get_tool_schemas, execute_mock_tool
@@ -81,33 +81,56 @@ Think step-by-step and be thorough in your responses."""
             llm=self.llm
         )
 
-    def _load_tools(self) -> List[Tool]:
-        """Load custom tools from MCP configuration."""
+    def _load_tools(self) -> List[StructuredTool]:
+        """Load tools from MCP servers."""
         tools = []
 
-        # Load MCP custom tools
-        tool_schemas = get_tool_schemas()
+        try:
+            from world.mcp_servers import (
+                files_server, docs_server, sheets_server,
+                email_server, calendar_server, chat_server, pdfs_server
+            )
 
-        for tool_schema in tool_schemas:
-            tool_name = tool_schema["name"]
-            tool_desc = tool_schema["description"]
+            # Map of all MCP servers
+            mcp_servers = {
+                "files": files_server,
+                "docs": docs_server,
+                "sheets": sheets_server,
+                "email": email_server,
+                "calendar": calendar_server,
+                "chat": chat_server,
+                "pdfs": pdfs_server
+            }
 
-            def make_tool_func(name):
-                def tool_func(**kwargs):
-                    return execute_mock_tool(name, **kwargs)
-                return tool_func
+            # Extract tools from each MCP server
+            for server_name, server_module in mcp_servers.items():
+                if hasattr(server_module, "mcp"):
+                    mcp_instance = server_module.mcp
+                    # Get tools from FastMCP instance
+                    mcp_tools = mcp_instance.get_tools()
 
-            tools.append(Tool(
-                name=tool_name,
-                func=make_tool_func(tool_name),
-                description=tool_desc
-            ))
+                    for tool_info in mcp_tools:
+                        # Create a wrapper that calls the actual MCP function
+                        def make_tool_wrapper(server_mod, t_name):
+                            def wrapper(**kwargs):
+                                tool = server_mod.mcp.get_tool(t_name)
+                                return tool.fn(**kwargs)
+                            return wrapper
+
+                        tools.append(StructuredTool.from_function(
+                            func=make_tool_wrapper(server_module, tool_info.name),
+                            name=tool_info.name,
+                            description=tool_info.description or f"{tool_info.name} function"
+                        ))
+
+        except Exception as e:
+            print(f"Warning: Could not load MCP tools: {e}")
 
         return tools
 
     def execute_task(self, task: Dict[str, Any]) -> AgentResult:
         """Execute a task using DeepAgents."""
-        task_id = task.get("id", "unknown")
+        task_id = task.get("task_id", task.get("id", "unknown"))
         task_prompt = self._build_task_prompt(task)
 
         start_time = time.time()
@@ -150,34 +173,41 @@ Think step-by-step and be thorough in your responses."""
 
     def _build_task_prompt(self, task: Dict[str, Any]) -> str:
         """Build task prompt."""
-        description = task.get("description", "")
-        requirements = task.get("requirements", [])
-        input_files = task.get("input_files", [])
-        expected_output = task.get("expected_output", {})
+        # Handle new task schema
+        input_prompt = task.get("input_prompt", task.get("description", ""))
+        world_context = task.get("world_context", {})
 
         prompt_parts = [
-            f"Task: {description}",
-            "",
-            "Requirements:"
+            "Task:",
+            input_prompt,
+            ""
         ]
 
-        for i, req in enumerate(requirements, 1):
-            prompt_parts.append(f"{i}. {req}")
+        # Add world context information
+        if world_context:
+            apps_needed = world_context.get("apps_needed", [])
+            if apps_needed:
+                prompt_parts.append("Available Applications:")
+                for app in apps_needed:
+                    prompt_parts.append(f"- {app.title()} (use {app}_* tools)")
+                prompt_parts.append("")
 
-        if input_files:
-            prompt_parts.append("")
-            prompt_parts.append("Input Files:")
-            for file_path in input_files:
-                full_path = Path("datasets") / task.get("domain", "") / file_path
-                prompt_parts.append(f"- {full_path}")
+            # List specific docs if mentioned
+            docs = world_context.get("docs", [])
+            if docs:
+                prompt_parts.append("Relevant Documents:")
+                for doc in docs:
+                    prompt_parts.append(f"- {doc} (use get_document or search_documents)")
+                prompt_parts.append("")
 
-        if expected_output:
-            prompt_parts.append("")
-            prompt_parts.append(f"Expected Output Type: {expected_output.get('type', 'text_file')}")
-            if "file_name" in expected_output:
-                prompt_parts.append(f"Output File Name: {expected_output['file_name']}")
+            # List specific files if mentioned
+            files = world_context.get("files", [])
+            if files:
+                prompt_parts.append("Relevant Files:")
+                for file in files:
+                    prompt_parts.append(f"- {file} (use read_file or search_files)")
+                prompt_parts.append("")
 
-        prompt_parts.append("")
-        prompt_parts.append("Complete this task methodically.")
+        prompt_parts.append("Complete this task methodically using the available tools.")
 
         return "\n".join(prompt_parts)

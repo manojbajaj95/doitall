@@ -138,7 +138,17 @@ class Judge:
 
             evaluation_data = json.loads(json_text)
 
-            # Validate required fields
+            # Check if this is rubric-based evaluation (new format)
+            if "criteria_scores" in evaluation_data:
+                # New rubric-based format - already in correct structure
+                if "summary_feedback" not in evaluation_data:
+                    evaluation_data["summary_feedback"] = evaluation_data.get("overall_feedback", "")
+                if "success" not in evaluation_data:
+                    evaluation_data["success"] = evaluation_data.get("percentage", 0) >= 70
+
+                return evaluation_data
+
+            # Old format - validate required fields
             required_fields = ["scores", "summary_feedback", "success"]
             for field in required_fields:
                 if field not in evaluation_data:
@@ -157,32 +167,39 @@ class Judge:
             print(f"Warning: Failed to parse evaluation JSON: {e}")
             print(f"Raw response: {evaluation_text[:500]}")
 
-            # Create default evaluation
-            rubric = task.get("scoring_rubric", {
-                "correctness": 30,
-                "completeness": 25,
-                "quality": 30,
-                "creativity": 15
-            })
-
-            return {
-                "scores": {
-                    "correctness": 50,
-                    "completeness": 50,
-                    "quality": 50,
-                    "creativity": 50,
-                    "overall": 50
-                },
-                "justifications": {
-                    "correctness": "Unable to parse evaluation",
-                    "completeness": "Unable to parse evaluation",
-                    "quality": "Unable to parse evaluation",
-                    "creativity": "Unable to parse evaluation"
-                },
-                "summary_feedback": f"Evaluation parsing failed: {evaluation_text[:200]}",
-                "success": False,
-                "parse_error": True
-            }
+            # Create default evaluation based on task schema
+            if "rubric" in task:
+                # Rubric-based fallback
+                max_score = sum(criterion.get("weight", 0) for criterion in task["rubric"])
+                return {
+                    "total_score": 0,
+                    "max_score": max_score,
+                    "percentage": 0,
+                    "criteria_scores": [],
+                    "overall_feedback": f"Evaluation parsing failed: {evaluation_text[:200]}",
+                    "success": False,
+                    "parse_error": True
+                }
+            else:
+                # Old format fallback
+                return {
+                    "scores": {
+                        "correctness": 50,
+                        "completeness": 50,
+                        "quality": 50,
+                        "creativity": 50,
+                        "overall": 50
+                    },
+                    "justifications": {
+                        "correctness": "Unable to parse evaluation",
+                        "completeness": "Unable to parse evaluation",
+                        "quality": "Unable to parse evaluation",
+                        "creativity": "Unable to parse evaluation"
+                    },
+                    "summary_feedback": f"Evaluation parsing failed: {evaluation_text[:200]}",
+                    "success": False,
+                    "parse_error": True
+                }
 
     def batch_evaluate(
         self,

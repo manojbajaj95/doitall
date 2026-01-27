@@ -1,5 +1,65 @@
 """Prompt templates for LLM judge evaluation."""
 
+RUBRIC_BASED_EVALUATION_TEMPLATE = """You are an expert evaluator assessing AI agent task completion using a detailed rubric.
+
+TASK INFORMATION:
+Domain: {domain}
+Task ID: {task_id}
+Input Prompt: {input_prompt}
+
+EXPECTED RESPONSE:
+{expected_response}
+
+AGENT'S OUTPUT:
+{agent_output}
+
+---
+
+EVALUATION RUBRIC:
+Please evaluate the agent's output against each criterion below. Each criterion has a specific validation type and weight.
+
+{rubric_criteria}
+
+---
+
+VALIDATION TYPES:
+- **count**: Verify specific quantities (e.g., "exactly 5 posts")
+- **pattern**: Check for patterns or format requirements (e.g., "3-5 hashtags each")
+- **semantic**: Assess meaning and content quality using LLM judgment
+- **metric**: Evaluate against numeric thresholds
+- **structure**: Verify format and organization requirements
+
+For each criterion, provide:
+- score: Points earned (0 to max weight)
+- max_score: Maximum possible points (from weight)
+- passed: true/false - whether criterion was met
+- feedback: Brief justification (2-3 sentences)
+
+Please respond in the following JSON format:
+
+```json
+{{
+  "total_score": <sum of all scores>,
+  "max_score": <sum of all max scores>,
+  "percentage": <total_score / max_score * 100>,
+  "criteria_scores": [
+    {{
+      "criterion": "<criterion text>",
+      "validation_type": "<type>",
+      "score": <points earned>,
+      "max_score": <max points>,
+      "passed": <true/false>,
+      "feedback": "<justification>"
+    }},
+    ...
+  ],
+  "overall_feedback": "<3-5 sentences summarizing performance>",
+  "success": <true if percentage >= 70, else false>
+}}
+```
+
+Be objective and fair. Reward partial completion appropriately. Focus on what was actually accomplished versus what was required."""
+
 EVALUATION_PROMPT_TEMPLATE = """You are an expert evaluator assessing the quality of AI agent task completion.
 
 TASK INFORMATION:
@@ -81,6 +141,42 @@ Provide a score and brief 1-sentence justification in JSON format:
 {{"score": <0-100>, "feedback": "<brief feedback>"}}"""
 
 
+def format_rubric_evaluation_prompt(
+    task: dict,
+    agent_output: str
+) -> str:
+    """Format rubric-based evaluation prompt.
+
+    Args:
+        task: Task definition with rubric
+        agent_output: Agent's output to evaluate
+
+    Returns:
+        Formatted prompt string
+    """
+    # Extract rubric criteria
+    rubric = task.get("rubric", [])
+
+    rubric_text = ""
+    for i, criterion in enumerate(rubric, 1):
+        criterion_text = criterion.get("criterion", "")
+        weight = criterion.get("weight", 0)
+        validation_type = criterion.get("validation_type", "semantic")
+
+        rubric_text += f"\n{i}. **{criterion_text}**\n"
+        rubric_text += f"   - Validation Type: {validation_type}\n"
+        rubric_text += f"   - Weight: {weight} points\n"
+
+    return RUBRIC_BASED_EVALUATION_TEMPLATE.format(
+        domain=task.get("domain", "unknown"),
+        task_id=task.get("task_id", "unknown"),
+        input_prompt=task.get("input_prompt", ""),
+        expected_response=task.get("expected_response", ""),
+        agent_output=agent_output,
+        rubric_criteria=rubric_text
+    )
+
+
 def format_evaluation_prompt(
     task: dict,
     agent_output: str,
@@ -96,6 +192,10 @@ def format_evaluation_prompt(
     Returns:
         Formatted prompt string
     """
+    # Check if task uses new rubric-based schema
+    if "rubric" in task and isinstance(task["rubric"], list):
+        return format_rubric_evaluation_prompt(task, agent_output)
+
     if use_quick:
         return QUICK_EVALUATION_PROMPT.format(
             title=task.get("title", ""),

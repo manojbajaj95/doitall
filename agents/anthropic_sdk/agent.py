@@ -32,7 +32,7 @@ class AnthropicSDKAgent(BaseAgent):
         self.model_name = self.config.get("model", "claude-sonnet-4-5")
         self.temperature = self.config.get("temperature", 0.7)
         self.max_iterations = self.config.get("max_iterations", 15)
-        self.max_tokens = self.config.get("max_tokens", 4096)
+        self.max_tokens = self.config.get("max_tokens", 8192)
         self.verbose = self.config.get("verbose", True)
 
         # Initialize Anthropic client
@@ -55,56 +55,48 @@ class AnthropicSDKAgent(BaseAgent):
         }
 
     def _load_tools(self) -> List[Dict[str, Any]]:
-        """Load tools from MCP configuration.
+        """Load tools from MCP servers.
 
         Returns:
             List of tool definitions in Anthropic format
         """
         tools = []
 
-        # Add built-in file operations
-        tools.append({
-            "name": "read_file",
-            "description": "Read content from a file. Use this to access input files.",
-            "input_schema": {
-                "type": "object",
-                "properties": {
-                    "file_path": {
-                        "type": "string",
-                        "description": "Absolute path to the file to read"
-                    }
-                },
-                "required": ["file_path"]
-            }
-        })
+        # Load tools from world MCP servers using fastmcp's introspection
+        try:
+            from world.mcp_servers import (
+                files_server, docs_server, sheets_server,
+                email_server, calendar_server, chat_server, pdfs_server
+            )
 
-        tools.append({
-            "name": "write_file",
-            "description": "Write content to a file. Use this to save your output.",
-            "input_schema": {
-                "type": "object",
-                "properties": {
-                    "file_path": {
-                        "type": "string",
-                        "description": "Absolute path where the file should be saved"
-                    },
-                    "content": {
-                        "type": "string",
-                        "description": "Content to write to the file"
-                    }
-                },
-                "required": ["file_path", "content"]
+            # Get all MCP servers
+            mcp_servers = {
+                "files": files_server,
+                "docs": docs_server,
+                "sheets": sheets_server,
+                "email": email_server,
+                "calendar": calendar_server,
+                "chat": chat_server,
+                "pdfs": pdfs_server
             }
-        })
 
-        # Load MCP custom tools
-        tool_schemas = get_tool_schemas()
-        for tool_schema in tool_schemas:
-            tools.append({
-                "name": tool_schema["name"],
-                "description": tool_schema["description"],
-                "input_schema": tool_schema["inputSchema"]
-            })
+            # Extract tools from each MCP server
+            for server_name, server_module in mcp_servers.items():
+                if hasattr(server_module, "mcp"):
+                    mcp_instance = server_module.mcp
+                    # Get tools from FastMCP instance using get_tools()
+                    mcp_tools = mcp_instance.get_tools()
+
+                    for tool_info in mcp_tools:
+                        # FastMCP returns tool info with name, description, and input_schema
+                        tools.append({
+                            "name": tool_info.name,
+                            "description": tool_info.description or f"{tool_info.name} function",
+                            "input_schema": tool_info.input_schema
+                        })
+
+        except Exception as e:
+            print(f"Warning: Could not load MCP tools: {e}")
 
         return tools
 
@@ -121,31 +113,43 @@ class AnthropicSDKAgent(BaseAgent):
         self.metrics["tool_calls"] += 1
         self.metrics["tool_sequence"].append(tool_name)
 
-        # Handle built-in file operations
-        if tool_name == "read_file":
-            try:
-                file_path = tool_input.get("file_path", "")
-                return Path(file_path).read_text()
-            except Exception as e:
-                return f"Error reading file: {str(e)}"
+        try:
+            # Load MCP servers
+            from world.mcp_servers import (
+                files_server, docs_server, sheets_server,
+                email_server, calendar_server, chat_server, pdfs_server
+            )
 
-        elif tool_name == "write_file":
-            try:
-                file_path = tool_input.get("file_path", "")
-                content = tool_input.get("content", "")
-                path = Path(file_path)
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(content)
-                return f"Successfully wrote {len(content)} characters to {file_path}"
-            except Exception as e:
-                return f"Error writing file: {str(e)}"
+            # Map of all MCP servers
+            mcp_servers = {
+                "files": files_server,
+                "docs": docs_server,
+                "sheets": sheets_server,
+                "email": email_server,
+                "calendar": calendar_server,
+                "chat": chat_server,
+                "pdfs": pdfs_server
+            }
 
-        # Handle MCP custom tools
-        else:
-            try:
-                return execute_mock_tool(tool_name, **tool_input)
-            except Exception as e:
-                return f"Error executing tool {tool_name}: {str(e)}"
+            # Find and execute the tool
+            for server_name, server_module in mcp_servers.items():
+                if hasattr(server_module, "mcp"):
+                    mcp_instance = server_module.mcp
+                    # Get the tool using get_tool()
+                    try:
+                        tool = mcp_instance.get_tool(tool_name)
+                        if tool:
+                            # Call the tool function with provided inputs
+                            result = tool.fn(**tool_input)
+                            return result
+                    except (AttributeError, KeyError):
+                        continue
+
+            # If tool not found in MCP servers
+            return f"Error: Tool '{tool_name}' not found in any MCP server"
+
+        except Exception as e:
+            return f"Error executing tool {tool_name}: {str(e)}"
 
     def execute_task(self, task: Dict[str, Any]) -> AgentResult:
         """Execute a task using the Anthropic SDK agent.
@@ -156,7 +160,7 @@ class AnthropicSDKAgent(BaseAgent):
         Returns:
             AgentResult with output and metrics
         """
-        task_id = task.get("id", "unknown")
+        task_id = task.get("task_id", task.get("id", "unknown"))
 
         # Reset metrics
         self.metrics = {
@@ -300,41 +304,43 @@ Work step by step and use the available tools effectively to complete the user's
         Returns:
             Formatted prompt string
         """
-        description = task.get("description", "")
-        requirements = task.get("requirements", [])
-        input_files = task.get("input_files", [])
-        expected_output = task.get("expected_output", {})
+        # Handle new task schema
+        input_prompt = task.get("input_prompt", task.get("description", ""))
+        world_context = task.get("world_context", {})
 
         prompt_parts = [
-            f"Task: {description}",
-            "",
-            "Requirements:"
+            "Task:",
+            input_prompt,
+            ""
         ]
 
-        for i, req in enumerate(requirements, 1):
-            prompt_parts.append(f"{i}. {req}")
+        # Add world context information
+        if world_context:
+            apps_needed = world_context.get("apps_needed", [])
+            if apps_needed:
+                prompt_parts.append("Available Applications:")
+                for app in apps_needed:
+                    prompt_parts.append(f"- {app.title()} (use {app}_* tools)")
+                prompt_parts.append("")
 
-        if input_files:
-            prompt_parts.append("")
-            prompt_parts.append("Input Files (use read_file tool to access):")
-            for file_path in input_files:
-                # Construct full path from dataset
-                full_path = Path("datasets") / task.get("domain", "") / file_path
-                prompt_parts.append(f"- {full_path}")
+            # List specific docs if mentioned
+            docs = world_context.get("docs", [])
+            if docs:
+                prompt_parts.append("Relevant Documents:")
+                for doc in docs:
+                    prompt_parts.append(f"- {doc} (use get_document or search_documents)")
+                prompt_parts.append("")
 
-        if expected_output:
-            prompt_parts.append("")
-            prompt_parts.append(f"Expected Output Type: {expected_output.get('type', 'text_file')}")
-            if "file_name" in expected_output:
-                output_path = Path("outputs") / "temp" / expected_output["file_name"]
-                prompt_parts.append(f"Save output to: {output_path} (use write_file tool)")
+            # List specific files if mentioned
+            files = world_context.get("files", [])
+            if files:
+                prompt_parts.append("Relevant Files:")
+                for file in files:
+                    prompt_parts.append(f"- {file} (use read_file or search_files)")
+                prompt_parts.append("")
 
-        prompt_parts.append("")
-        prompt_parts.append("Please complete this task step by step:")
-        prompt_parts.append("1. Read any necessary input files")
-        prompt_parts.append("2. Analyze the requirements")
-        prompt_parts.append("3. Complete the task")
-        prompt_parts.append("4. Provide your final answer")
+        prompt_parts.append("Please complete this task step by step using the available tools.")
+        prompt_parts.append("When done, provide your final answer with the completed work.")
 
         return "\n".join(prompt_parts)
 

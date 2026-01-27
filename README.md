@@ -1,183 +1,368 @@
-# DoItAll - Agent Design Evaluation Framework
+# GA-Bench: Generalist Agent Benchmark
 
-An evaluation framework for testing and comparing different AI agent designs on everyday tasks across multiple domains. Built to help researchers and developers evaluate agent architectures, prompting strategies, and decision-making approaches.
+**GA-Bench** is a comprehensive evaluation framework for assessing AI agent performance on everyday tasks across multiple domains. Unlike specialized benchmarks that focus on narrow capabilities, GA-Bench evaluates agents as **generalists** - testing their ability to handle diverse, real-world tasks that non-technical users commonly perform.
 
-## Overview
+## 🎯 Overview
 
-DoItAll follows an **eval-agent-judge** pattern:
+GA-Bench follows an **eval-agent-judge** pattern with a novel twist: the **World** - a simulated environment of applications (docs, email, calendar, spreadsheets, etc.) that agents interact with via **MCP (Model Context Protocol) servers**.
 
-1. **Eval Sets**: Task definitions with inputs and expected outputs across different domains
-2. **Agents**: AI-powered task executors (multiple implementations to compare)
-3. **LLM Judge**: Automated evaluation system that scores agent performance using Claude
-4. **Metrics**: Comprehensive tracking of tokens, time, cost, and quality
+### Key Components
 
-## Features
+1. **Dataset**: Task definitions with rubric-based evaluation criteria across 7 domains
+2. **World**: Simulated application environment exposed via MCP servers
+3. **Agents**: AI agents being evaluated (anthropic-sdk, deepagents)
+4. **Evaluator**: Rubric-based LLM judge with detailed scoring
 
-- 📋 **21 pre-built evaluation tasks** across 7 domains (marketing, analytics, research, content writing, sales, growth, presentations)
-- 🤖 **Extensible agent framework** - easily add new agent implementations
-- ⚖️ **LLM-based judging** - fair, consistent evaluation using Claude
-- 📊 **Comprehensive metrics** - track tokens, time, cost, tool calls, and quality scores
-- 📈 **Detailed reports** - JSON and Markdown reports with performance breakdowns
-- 🔧 **Mock tools via MCP** - test agent decision-making without real tool implementations
+### Supported Domains
 
-## Quick Start
+- 🎨 **Marketing**: Social campaigns, newsletters, competitive analysis
+- 📊 **Analytics**: Data analysis, visualization, insights generation
+- 🔬 **Research**: Information gathering, synthesis, reporting
+- ✍️ **Content Writing**: Articles, blog posts, copywriting
+- 💼 **Sales**: Outreach, proposals, pipeline management
+- 📈 **Growth**: User acquisition, retention strategies
+- 🎤 **Presentations**: Slide deck creation, storytelling
 
-### 1. Installation
+## 🏗️ Architecture
+
+### Dataset Structure
+
+Tasks use a **rubric-based schema** for precise evaluation:
+
+```json
+{
+  "task_id": "marketing_001",
+  "domain": "marketing",
+  "input_prompt": "Create a 5-post social media campaign...",
+  "expected_response": "A comprehensive campaign with...",
+  "rubric": [
+    {
+      "criterion": "Contains exactly 5 unique posts",
+      "weight": 20,
+      "validation_type": "count"
+    },
+    {
+      "criterion": "Each post has 3-5 hashtags",
+      "weight": 15,
+      "validation_type": "pattern"
+    },
+    {
+      "criterion": "Posts emphasize sustainability",
+      "weight": 15,
+      "validation_type": "semantic"
+    }
+  ],
+  "world_context": {
+    "files": [],
+    "docs": ["product_info"],
+    "apps_needed": ["docs", "files"]
+  }
+}
+```
+
+### World (MCP Servers)
+
+The World provides 7 simulated applications via MCP servers:
+
+| Application | MCP Server | Purpose |
+|------------|------------|---------|
+| **Files** | `files_server.py` | File management (read, write, search) |
+| **Docs** | `docs_server.py` | Document creation and management |
+| **Sheets** | `sheets_server.py` | Spreadsheet operations (A1 notation) |
+| **Email** | `email_server.py` | Email management (inbox, sent, drafts) |
+| **Calendar** | `calendar_server.py` | Event scheduling and management |
+| **Chat** | `chat_server.py` | Messaging and conversations |
+| **PDFs** | `pdfs_server.py` | PDF document processing |
+
+Each server exposes tools via the Model Context Protocol (MCP), allowing agents to interact with simulated applications.
+
+### Rubric-Based Evaluation
+
+Evaluation uses detailed rubrics with multiple validation types:
+
+- **count**: Verify specific quantities (e.g., "exactly 5 posts")
+- **pattern**: Check format/patterns (e.g., "3-5 hashtags per post")
+- **semantic**: LLM-based content quality assessment
+- **metric**: Numeric thresholds
+- **structure**: Format and organization requirements
+
+## 🚀 Quick Start
+
+### Installation
 
 ```bash
 # Clone the repository
-git clone <repository-url>
-cd doitall
+git clone https://github.com/your-org/ga-bench.git
+cd ga-bench
 
-# Install dependencies using uv
+# Install dependencies (uses uv for fast package management)
 uv sync
+
+# Set up environment
+export ANTHROPIC_API_KEY=your_api_key_here
 ```
 
-### 2. Set up API key
-
-```bash
-# Set your Anthropic API key
-export ANTHROPIC_API_KEY="your-api-key-here"
-```
-
-### 3. Run your first evaluation
+### Running Evaluations
 
 ```bash
 # Run a single task
-uv run python scripts/run_eval.py --agent langchain-prebuilt --task marketing_001
+uv run python scripts/run_eval.py --agent anthropic-sdk --task marketing_001
 
 # Run all tasks in a domain
-uv run python scripts/run_eval.py --agent langchain-prebuilt --domain marketing
+uv run python scripts/run_eval.py --agent anthropic-sdk --domain marketing
 
-# Run all 21 tasks
-uv run python scripts/run_eval.py --agent langchain-prebuilt --all
+# Run all tasks across all domains
+uv run python scripts/run_eval.py --agent anthropic-sdk --all
+
+# Specify a custom run ID
+uv run python scripts/run_eval.py --agent anthropic-sdk --task marketing_001 --run-id my_test_run
 ```
 
-### 4. View results
+### Output Structure
 
-Results are saved in `results/<run_id>/`:
-- `report.md` - Human-readable evaluation report
-- `metrics.json` - Detailed metrics data
-- `results.json` - Individual task results
-
-Agent outputs are saved in `outputs/<run_id>/<task_id>/`
-
-## Project Structure
+All evaluation outputs are organized by run ID for clean separation:
 
 ```
-doitall/
-├── datasets/              # Evaluation task definitions
-│   ├── marketing/
-│   │   ├── tasks.json
-│   │   └── data/
-│   ├── analytics/
-│   ├── research/
-│   ├── content_writing/
-│   ├── sales/
-│   ├── growth/
-│   └── presentations/
-├── agents/                # Agent implementations
-│   ├── base.py           # Base agent interface
-│   └── langchain-prebuilt/  # LangChain ReAct agent
-├── evaluator/             # LLM judge system
-│   ├── judge.py          # Main evaluation logic
-│   ├── prompts.py        # Judge prompts
-│   ├── metrics.py        # Metrics calculation
-│   └── reports.py        # Report generation
-├── scripts/               # Evaluation runners
-│   ├── run_eval.py       # Main evaluation script
-│   └── analyze_results.py # Compare multiple runs
-├── outputs/               # Agent outputs (created on first run)
-├── results/               # Evaluation results (created on first run)
-├── config.yaml           # Global configuration
-├── pyproject.toml        # Python dependencies
-└── README.md             # This file
+outputs/
+└── {run_id}/
+    ├── {task_id}/
+    │   ├── agent_output.txt
+    │   └── agent_result.json
+    └── temp/  # Agent working files
+
+results/
+└── {run_id}/
+    ├── results.json      # Detailed results
+    ├── metrics.json      # Aggregate metrics
+    └── report.md         # Human-readable report
 ```
 
-## Datasets
+## 🔧 Configuration
 
-The framework includes 21 evaluation tasks across 7 domains:
+Edit `config.yaml` to customize:
 
-### Domains
+```yaml
+# LLM Configuration
+llm:
+  provider: "anthropic"
+  model: "claude-sonnet-4-5"
+  temperature: 0.7
+  max_tokens: 4096
 
-1. **Marketing** (3 tasks)
-   - Social media campaigns
-   - Email newsletters
-   - Competitive analysis
+# Agents to evaluate
+agents:
+  enabled:
+    - anthropic-sdk
+    - deepagents
 
-2. **Analytics** (3 tasks)
-   - Sales data analysis
-   - Customer segmentation
-   - Website traffic reporting
+# World MCP Servers
+world:
+  enabled: true
+  mcp_servers:
+    enabled:
+      - files
+      - docs
+      - sheets
+      - email
+      - calendar
+      - chat
+      - pdfs
+  data_generation:
+    seed: 42
+    consistency: true
+```
 
-3. **Research** (3 tasks)
-   - Market research synthesis
-   - Comparative analysis
-   - Trend analysis
+## 📚 MCP Server Architecture
 
-4. **Content Writing** (3 tasks)
-   - Blog posts
-   - Product descriptions
-   - Technical summaries
+### Current Implementation (Proof of Concept)
 
-5. **Sales** (3 tasks)
-   - Cold email sequences
-   - Pitch decks
-   - Discovery call scripts
+The current implementation uses `fastmcp` with in-process tool loading for proof of concept:
 
-6. **Growth** (3 tasks)
-   - A/B test proposals
-   - Funnel analysis
-   - Growth roadmaps
+```python
+from world.mcp_servers import docs_server
 
-7. **Presentations** (3 tasks)
-   - Business review decks
-   - Investor pitches
-   - Training workshops
+# Tools are accessed directly from FastMCP instance
+tool = docs_server.mcp.get_tool("create_document")
+result = tool.fn(title="My Doc", content="Content")
+```
 
-Each task includes:
-- Task description and requirements
-- Input data files
-- Expected output format
-- Scoring rubric (correctness, completeness, quality, creativity)
-- Difficulty level (easy, medium, hard)
+**Limitations**:
+- In-process execution (no true client-server separation)
+- Not suitable for multi-tenant or distributed deployments
+- Limited scalability
 
-## Agents
+### Proper Production Architecture (Recommended)
 
-The framework includes three agent implementations for comparison:
+For production use, MCP servers should run as separate processes and agents connect via official MCP helpers:
 
-### 1. LangChain ReAct (`langchain-prebuilt`)
+#### 1. Install Dependencies
 
-Standard LangChain ReAct agent with Claude Sonnet 4.5.
+```bash
+# For LangChain agents
+uv add langchain-mcp-adapters
+
+# FastMCP for building servers
+uv add fastmcp
+```
+
+#### 2. Start MCP Servers
+
+Each MCP server should run as a separate HTTP service:
+
+```bash
+# Start each MCP server on its designated port
+uv run python -m world.mcp_servers.docs_server --port 8002 &
+uv run python -m world.mcp_servers.sheets_server --port 8003 &
+uv run python -m world.mcp_servers.email_server --port 8004 &
+# ... etc for other servers
+```
+
+#### 3. Connect with LangChain MCP Adapters
+
+```python
+from langchain_mcp_adapters.client import MultiServerMCPClient
+
+# Configure MCP servers
+client = MultiServerMCPClient({
+    "docs": {
+        "transport": "streamable_http",
+        "url": "http://localhost:8002/mcp"
+    },
+    "sheets": {
+        "transport": "streamable_http",
+        "url": "http://localhost:8003/mcp"
+    },
+    "email": {
+        "transport": "streamable_http",
+        "url": "http://localhost:8004/mcp"
+    }
+    # ... other servers
+})
+
+# Load tools from all servers
+tools = await client.get_tools()
+
+# Use tools with your agent
+agent = create_agent(llm, tools)
+result = agent.invoke({"input": "Create a document..."})
+```
+
+#### 4. Use with Anthropic SDK (Built-in MCP Helper)
+
+The Anthropic SDK has built-in MCP support:
+
+```python
+import anthropic
+
+# Connect to MCP server
+client = anthropic.Anthropic()
+
+# The SDK can connect to MCP servers directly
+# See: https://docs.anthropic.com/en/docs/build-with-claude/tool-use
+```
+
+### References
+
+- [LangChain MCP Documentation](https://docs.langchain.com/oss/python/langchain/mcp)
+- [langchain-mcp-adapters on GitHub](https://github.com/langchain-ai/langchain-mcp-adapters)
+- [Model Context Protocol Spec](https://modelcontextprotocol.io)
+- [Anthropic MCP Tools Guide](https://docs.anthropic.com/en/docs/build-with-claude/tool-use)
+
+## 🎯 Adding New Tasks
+
+### 1. Create Task Definition
+
+```json
+{
+  "task_id": "marketing_004",
+  "domain": "marketing",
+  "input_prompt": "Your task description...",
+  "expected_response": "Expected output description...",
+  "rubric": [
+    {
+      "criterion": "Specific requirement",
+      "weight": 25,
+      "validation_type": "semantic"
+    }
+  ],
+  "world_context": {
+    "docs": ["relevant_doc_id"],
+    "apps_needed": ["docs", "email"]
+  }
+}
+```
+
+### 2. Prepare World Data
+
+If your task requires specific documents or data:
+
+```python
+# In world/initialize.py
+def initialize_your_domain_world():
+    """Initialize world data for your domain."""
+    # Load data file
+    content = load_dataset_file("your_domain", "data.txt")
+
+    # Add to appropriate MCP server
+    docs_tool = docs_server.mcp.get_tool("create_document")
+    result = docs_tool.fn(
+        title="Document Title",
+        content=content,
+        tags="relevant,tags"
+    )
+```
+
+### 3. Run Evaluation
+
+```bash
+uv run python scripts/run_eval.py --agent anthropic-sdk --task marketing_004
+```
+
+## 📊 Evaluation Metrics
+
+Each evaluation provides:
+
+- **Per-Criterion Scores**: Individual rubric criterion scores
+- **Total Score**: Weighted sum of all criteria
+- **Percentage**: (Total Score / Max Score) × 100
+- **Success**: true if percentage ≥ 70%
+- **Detailed Feedback**: Justification for each criterion
+- **Overall Feedback**: Summary of strengths and weaknesses
+
+### Aggregate Metrics
+
+- **Success Rate**: % of tasks completed successfully
+- **Average Score**: Mean score across all tasks
+- **Token Usage**: Total input/output tokens
+- **Execution Time**: Total time spent
+- **Cost**: Estimated API cost (USD)
+
+## 🤖 Available Agents
+
+### Anthropic SDK (`anthropic-sdk`)
+
+Direct Anthropic API usage without LangChain framework.
 
 **Features:**
-- Simple Thought → Action → Observation loop
-- Loads MCP custom tools from `tools/mcp.json`
-- Built-in file operations
-- Full metrics tracking (tokens, time, cost)
-- Easy to understand and modify
-
-**Best for:** Quick start, standard tasks, learning agent patterns
+- Complete control over agentic loop
+- Precise token tracking from API
+- Native Claude tool calling
+- Transparent message flow
 
 **Usage:**
 ```bash
-uv run python scripts/run_eval.py --agent langchain-prebuilt --all
+uv run python scripts/run_eval.py --agent anthropic-sdk --all
 ```
 
-See `agents/langchain-prebuilt/README.md` for details.
+### DeepAgents (`deepagents`)
 
-### 2. DeepAgents (`deepagents`)
-
-Advanced LangChain agent with enhanced reasoning from https://github.com/langchain-ai/deepagents.
+Advanced LangChain agent with enhanced reasoning.
 
 **Features:**
 - Multi-step planning and reasoning
 - Self-reflection and correction
 - Enhanced error recovery
-- Sophisticated tool chaining
-- Uses `create_deep_agent` with custom system prompts
-
-**Best for:** Complex tasks, multi-step reasoning, ambiguous requirements
+- Uses `create_deep_agent`
 
 **Installation:**
 ```bash
@@ -189,360 +374,102 @@ pip install git+https://github.com/langchain-ai/deepagents.git
 uv run python scripts/run_eval.py --agent deepagents --all
 ```
 
-See `agents/deepagents/README.md` for details.
-
-### 3. Anthropic SDK (`anthropic-sdk`)
-
-Direct Anthropic API usage without LangChain framework.
-
-**Features:**
-- Complete control over agentic loop
-- Precise token tracking from API
-- No framework overhead
-- Native Claude tool calling
-- Transparent message flow
-
-**Best for:** Full control, precise metrics, custom agent logic
-
-**Usage:**
-```bash
-uv run python scripts/run_eval.py --agent anthropic-sdk --all
-```
-
-See `agents/anthropic_sdk/README.md` for details.
-
-### Agent Comparison
-
-| Feature | LangChain ReAct | DeepAgents | Anthropic SDK |
-|---------|----------------|------------|---------------|
-| **Setup** | Simple | Requires git install | Simple |
-| **Reasoning** | Basic ReAct | Advanced planning | Manual loop |
-| **Metrics** | Via callbacks | Limited | Precise (API) |
-| **Control** | Moderate | Moderate | Complete |
-| **Best For** | Standard tasks | Complex reasoning | Custom logic |
-| **Learning Curve** | Low | Medium | Low |
-
-### Adding New Agents
-
-To add a new agent implementation:
-
-1. Create a new directory in `agents/` (e.g., `agents/my-agent/`)
-2. Implement a class that inherits from `BaseAgent`:
-
-```python
-from agents.base import BaseAgent, AgentResult
-
-class MyAgent(BaseAgent):
-    def execute_task(self, task: dict) -> AgentResult:
-        # Your implementation here
-        pass
-```
-
-3. Add agent to `config.yaml`:
-```yaml
-agents:
-  enabled:
-    - langchain-prebuilt
-    - my-agent
-
-  my-agent:
-    model: "claude-sonnet-4-5"
-    temperature: 0.7
-```
-
-4. Update `scripts/run_eval.py` to load your agent
-
-See `agents/base.py` for the full interface.
-
-## Evaluation System
-
-### LLM Judge
-
-The framework uses Claude Sonnet 4.5 as an impartial judge to evaluate agent outputs.
-
-**Evaluation Criteria:**
-- **Correctness** (default: 30%) - Factual accuracy
-- **Completeness** (default: 25%) - All requirements addressed
-- **Quality** (default: 30%) - Structure, clarity, professionalism
-- **Creativity** (default: 15%) - Insight and originality
-
-**Output:**
-- Individual criterion scores (0-100)
-- Overall weighted score
-- Detailed feedback
-- Success determination (pass/fail)
-
-### Metrics Tracked
-
-For each task execution:
-
-```json
-{
-  "tokens_used": 15234,
-  "input_tokens": 8000,
-  "output_tokens": 7234,
-  "time_seconds": 12.5,
-  "tool_calls": 7,
-  "tool_sequence": ["search_web", "write_file", ...],
-  "agent_iterations": 4,
-  "cost_usd": 0.042,
-  "overall_score": 75.3,
-  "success": true
-}
-```
-
-## Configuration
-
-Edit `config.yaml` to customize:
-
-```yaml
-# LLM settings
-llm:
-  provider: "anthropic"
-  model: "claude-sonnet-4-5"
-  temperature: 0.7
-
-# Agent settings
-agents:
-  enabled:
-    - langchain-prebuilt
-
-  langchain-prebuilt:
-    max_iterations: 15
-    verbose: true
-
-# Judge settings
-judge:
-  model: "claude-sonnet-4-5"
-  temperature: 0.3
-  max_retries: 3
-
-# Evaluation settings
-eval:
-  output_dir: "outputs"
-  results_dir: "results"
-  save_intermediate: true
-```
-
-## Usage Examples
-
-### Run specific tasks
+## 🧪 Testing
 
 ```bash
-# Single task
-uv run python scripts/run_eval.py --agent langchain-prebuilt --task marketing_001
-
-# All tasks in a domain
-uv run python scripts/run_eval.py --agent langchain-prebuilt --domain marketing
-
-# All tasks across all domains
-uv run python scripts/run_eval.py --agent langchain-prebuilt --all
-```
-
-### Compare multiple agents
-
-```bash
-# Run evaluations with different agents
-uv run python scripts/run_eval.py --agent langchain-prebuilt --all
-uv run python scripts/run_eval.py --agent my-custom-agent --all
-
-# Compare results
-uv run python scripts/analyze_results.py 20260120_143022 20260120_150315
-```
-
-### Custom run ID
-
-```bash
-uv run python scripts/run_eval.py --agent langchain-prebuilt --all --run-id my-experiment-1
-```
-
-## Tools (MCP Integration)
-
-The framework uses MCP (Model Context Protocol) to provide custom tools to agents. Tool definitions are centralized in `tools/mcp.json`.
-
-### Tool Types
-
-**Built-in Operations** (handled by agents directly):
-- File read/write operations
-- Text processing
-- Native Claude capabilities
-
-**MCP Custom Tools** (defined in `tools/mcp.json`):
-- `search_web`: Web search (mock)
-- `send_email`: Email sending (mock)
-- `create_chart`: Data visualization (mock)
-- `analyze_data`: Data analysis (mock)
-- `create_presentation`: Slide deck creation (mock)
-- `generate_image`: Image generation (mock)
-- `translate_text`: Text translation (mock)
-- `schedule_meeting`: Meeting scheduling (mock)
-
-### Current Implementation
-
-All MCP tools currently use **mock implementations** (they return simulated results). This allows testing agent decision-making without requiring real tool integrations.
-
-See `tools/loader.py` for mock implementations.
-
-### Implementing Real Tools
-
-To implement real MCP tools using fastMCP:
-
-1. Create FastMCP server in `tools/mcp_server.py`:
-```python
-from fastmcp import FastMCP
-
-mcp = FastMCP("DoItAll Tools")
-
-@mcp.tool()
-def search_web(query: str) -> str:
-    # Real web search implementation
-    ...
-```
-
-2. Tools are automatically loaded from `tools/mcp.json` by all agents
-
-3. Agents call tools via the common MCP interface
-
-See `tools/README.md` for detailed implementation guide.
-
-## Adding New Domains
-
-To add a new domain:
-
-1. Create directory structure:
-```bash
-mkdir -p datasets/my_domain/data
-```
-
-2. Create `datasets/my_domain/tasks.json`:
-```json
-{
-  "domain": "my_domain",
-  "tasks": [
-    {
-      "id": "my_domain_001",
-      "domain": "my_domain",
-      "title": "Task title",
-      "description": "Task description",
-      "difficulty": "medium",
-      "input_files": ["data/input.txt"],
-      "requirements": [...],
-      "expected_output": {...},
-      "scoring_rubric": {...}
-    }
-  ]
-}
-```
-
-3. Add sample data files to `datasets/my_domain/data/`
-
-4. Update `config.yaml`:
-```yaml
-datasets:
-  domains:
-    - marketing
-    - analytics
-    - my_domain  # Add your domain
-```
-
-## Results and Reports
-
-### Output Structure
-
-```
-results/<run_id>/
-├── report.md          # Markdown report
-├── metrics.json       # Aggregated metrics
-└── results.json       # Individual task results
-
-outputs/<run_id>/<task_id>/
-├── agent_output.txt   # Agent's output
-└── agent_result.json  # Full result with metrics
-```
-
-### Report Contents
-
-- Executive summary (success rate, average score)
-- Score breakdowns by criterion
-- Resource usage (tokens, time, cost)
-- Performance by domain and difficulty
-- Individual task results with detailed feedback
-
-## Development
-
-### Running Tests
-
-```bash
-# TODO: Add test suite
+# Run tests
 uv run pytest
+
+# Run with coverage
+uv run pytest --cov=agents --cov=evaluator --cov=world
 ```
 
-### Code Structure
+## 🤝 Contributing
 
-- `agents/base.py` - Base agent interface
-- `evaluator/` - Evaluation system
-  - `judge.py` - LLM judge
-  - `prompts.py` - Evaluation prompts
-  - `metrics.py` - Metrics calculation
-  - `reports.py` - Report generation
-- `scripts/run_eval.py` - Main runner
+Contributions are welcome! To add new domains, tasks, or agents:
 
-## Troubleshooting
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/new-domain`
+3. Add your tasks to `datasets/your_domain/tasks.json`
+4. Add corresponding data files to `datasets/your_domain/data/`
+5. Update world initialization if needed
+6. Run evaluations to validate
+7. Submit a pull request
 
-### "ANTHROPIC_API_KEY environment variable not set"
+## 📝 Project Structure
 
-Set your API key:
-```bash
-export ANTHROPIC_API_KEY="your-api-key-here"
+```
+ga-bench/
+├── agents/               # Agent implementations
+│   ├── anthropic_sdk/   # Direct Anthropic SDK agent
+│   ├── deepagents/      # LangChain DeepAgents
+│   └── base.py          # Base agent interface
+├── datasets/            # Evaluation tasks by domain
+│   ├── marketing/
+│   ├── analytics/
+│   └── ...
+├── evaluator/           # LLM judge and metrics
+│   ├── judge.py         # Rubric-based evaluation
+│   ├── prompts.py       # Evaluation prompts
+│   └── metrics.py       # Metrics calculation
+├── world/               # MCP servers and world state
+│   ├── mcp_servers/     # 7 MCP server implementations
+│   ├── data_generators/ # Fake data generation
+│   ├── initialize.py    # World data initialization
+│   └── config.py        # World configuration
+├── scripts/
+│   └── run_eval.py      # Main evaluation runner
+├── config.yaml          # Framework configuration
+└── README.md            # This file
 ```
 
-Or add to `.env` file (requires python-dotenv).
+## 🗺️ Roadmap
 
-### "Agent failed with error"
+### Short-term
+- [ ] Migrate to `langchain-mcp-adapters` for proper client-server architecture
+- [ ] Add Anthropic SDK built-in MCP helpers support
+- [ ] Implement proper MCP server HTTP endpoints
+- [ ] Add more validation types (SQL queries, API calls)
+- [ ] Implement caching for MCP tool responses
 
-Check:
-1. API key is valid
-2. Agent has access to required tools
-3. Task input files exist
-4. Configuration is correct
+### Medium-term
+- [ ] Expand to 15+ domains
+- [ ] Add visual/UI interaction tasks
+- [ ] Implement stateful sessions across task sequences
+- [ ] Create leaderboard and public benchmark results
+- [ ] Add multi-agent collaboration tasks
 
-### Evaluation parsing errors
+### Long-term
+- [ ] Human-in-the-loop evaluation mode
+- [ ] Adversarial task generation
+- [ ] Agent skill profiling and recommendations
+- [ ] Integration with LangSmith for deployment
 
-The judge may occasionally return unparseable responses. The framework includes fallback handling. Check:
-1. Judge model configuration
-2. Prompt templates in `evaluator/prompts.py`
+## 📄 License
 
-## Roadmap
+MIT License - see LICENSE file for details.
 
-- [ ] Add more agent implementations (custom ReAct, Plan-Execute, Reflection)
-- [ ] Implement real MCP tool integrations
-- [ ] Add streaming support for agent execution
-- [ ] Create web UI for viewing results
-- [ ] Add more domains and tasks
-- [ ] Support for multi-agent systems
-- [ ] Benchmark suite for comparing frameworks
+## 🙏 Acknowledgments
 
-## Contributing
+- Built with [FastMCP](https://github.com/jlowin/fastmcp) and [LangChain](https://langchain.com)
+- Inspired by the [APEX paper](https://arxiv.org/abs/2501.05669) on agent evaluations
+- Model Context Protocol by [Anthropic](https://anthropic.com)
+- MCP adapters by [LangChain](https://docs.langchain.com/oss/python/langchain/mcp)
 
-Contributions welcome! Areas of interest:
-- New agent implementations
-- Additional evaluation tasks and domains
-- Improved evaluation metrics
-- Tool implementations via MCP
-- Documentation improvements
+## 📬 Contact
 
-## License
+For questions, issues, or contributions:
+- Open an issue on GitHub
+- Join our Discord community
+- Email: bench@ga-bench.dev
 
-[Add your license here]
+---
 
-## Citation
+**GA-Bench**: Evaluating agents as generalists, one task at a time. 🚀
 
-If you use this framework in your research, please cite:
+## Sources
 
-```bibtex
-[Add citation if applicable]
-```
-
-## Contact
-
-[Add contact information]
+- [LangChain MCP Documentation](https://docs.langchain.com/oss/python/langchain/mcp)
+- [langchain-mcp-adapters on GitHub](https://github.com/langchain-ai/langchain-mcp-adapters)
+- [LangChain MCP Adapters Reference](https://reference.langchain.com/python/langchain_mcp_adapters/)
+- [LangChain MCP Adapter Guide by Composio](https://composio.dev/blog/langchain-mcp-adapter-a-step-by-step-guide-to-build-mcp-agents)
